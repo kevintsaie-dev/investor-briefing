@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@@CODE@@ @@NAME@@ — 法說摘要</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --fg: #1f2533;
+            --muted: #616a7d;
+            --card: #ffffff;
+            --soft-card: #eef1f8;
+            --accent: #2f5de2;
+            --accent2: #7a88f0;
+            --ok: #159570;
+            --warn: #c98500;
+            --danger: #cc2e4a;
+            --border: #e0e5f2;
+            --radius: 18px;
+            --shadow: 0 18px 40px rgba(25, 43, 70, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'Noto Sans TC', 'Space Grotesk', system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Header ── */
+        .header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 32px 40px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .stock-badge {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        .stock-meta h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .stock-meta .sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gen-date {
+            margin-left: auto;
+            text-align: right;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* ── Toolbar ── */
+        .toolbar {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(245, 247, 251, .95);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 999px;
+            transition: all .18s ease;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, .04);
+        }
+
+        .tool-btn:hover {
+            color: var(--accent);
+            border-color: rgba(47, 93, 226, .35);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, .08);
+        }
+
+        .tool-btn-back {
+            background: rgba(47, 93, 226, .12);
+            color: var(--accent);
+            border-color: rgba(47, 93, 226, .2);
+            font-weight: 600;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 24px 60px;
+        }
+
+        /* ── Section categories ── */
+        .cat-section {
+            margin-bottom: 32px;
+            padding: 26px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            animation: fadeUp .35s ease both;
+        }
+
+        .cat-section:nth-child(2) { animation-delay: .05s }
+        .cat-section:nth-child(3) { animation-delay: .1s }
+        .cat-section:nth-child(4) { animation-delay: .15s }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .cat-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+        }
+
+        .cat-label .icon {
+            font-size: 15px;
+        }
+
+        .cat-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .cat-data .cat-label {
+            color: var(--accent)
+        }
+
+        .cat-product .cat-label {
+            color: #38bdf8
+        }
+
+        .cat-finance .cat-label {
+            color: #60a5fa
+        }
+
+        .cat-customer .cat-label {
+            color: #a78bfa
+        }
+
+        .cat-peer .cat-label {
+            color: #fb923c
+        }
+
+        .cat-market .cat-label {
+            color: var(--accent2)
+        }
+
+        .cat-analysis .cat-label { color: var(--ok); }
+        .cat-risk .cat-label { color: var(--warn); }
+        .cat-catalyst .cat-label { color: #d1559c; }
+
+        /* ── Deep Analysis Categories ── */
+        .cat-moat .cat-label { color: #e11d48; }
+        .cat-position .cat-label { color: #7c3aed; }
+        .cat-growth .cat-label { color: #0891b2; }
+        .cat-strategy .cat-label { color: #ca8a04; }
+
+        .cat-moat .bullets li::before { background: #e11d48; }
+        .cat-position .bullets li::before { background: #7c3aed; }
+        .cat-growth .bullets li::before { background: #0891b2; }
+        .cat-strategy .bullets li::before { background: #ca8a04; }
+
+        .cat-moat, .cat-position, .cat-growth, .cat-strategy {
+            border-left: 3px solid rgba(124, 58, 237, .3);
+        }
+
+        /* ── Deep Research Categories ── */
+        .cat-product-tech .cat-label { color: #059669; }
+        .cat-industry .cat-label { color: #7c3aed; }
+        .cat-competitor .cat-label { color: #dc2626; }
+        .cat-growth-out .cat-label { color: #0891b2; }
+        .cat-risk-strat .cat-label { color: #d97706; }
+
+        .cat-product-tech .bullets li::before { background: #059669; }
+        .cat-industry .bullets li::before { background: #7c3aed; }
+        .cat-competitor .bullets li::before { background: #dc2626; }
+        .cat-growth-out .bullets li::before { background: #0891b2; }
+        .cat-risk-strat .bullets li::before { background: #d97706; }
+
+        .cat-product-tech, .cat-industry, .cat-competitor, .cat-growth-out, .cat-risk-strat {
+            border-left: 3px solid rgba(5, 150, 105, .3);
+        }
+
+        .deep-analysis-separator {
+            margin: 40px 0 0;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, .06), rgba(14, 165, 233, .06));
+            border: 1px dashed rgba(124, 58, 237, .25);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            cursor: pointer;
+            transition: background .15s ease;
+        }
+
+        .deep-analysis-separator:hover {
+            background: linear-gradient(135deg, rgba(124, 58, 237, .1), rgba(14, 165, 233, .1));
+        }
+
+        /* Remove native details marker */
+        details > summary.deep-analysis-separator { list-style: none; }
+        details > summary.deep-analysis-separator::-webkit-details-marker { display: none; }
+
+        .deep-analysis-separator .da-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #7c3aed;
+            letter-spacing: 0.5px;
+        }
+
+        .deep-analysis-separator .da-subtitle {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .deep-analysis-separator .ai-badge {
+            font-size: 10px;
+            font-weight: 600;
+            background: rgba(124, 58, 237, .1);
+            color: #7c3aed;
+            border: 1px solid rgba(124, 58, 237, .2);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        /* ── Financial Highlight Grid ── */
+        .cat-finance .bullets {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .cat-finance .bullets {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .cat-finance .bullets li {
+            background: var(--soft-card);
+            border: 1px solid rgba(47, 93, 226, .12);
+            border-radius: 12px;
+            padding: 14px 16px 14px 34px !important;
+            box-shadow: 0 10px 18px rgba(47, 93, 226, .08);
+        }
+
+        .cat-finance .bullets li::before {
+            left: 14px !important;
+            top: 20px !important;
+        }
+
+        /* ── Item Card ── */
+        .item-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 48px rgba(20, 31, 54, .12);
+        }
+
+        .item-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .source-tag {
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(47, 93, 226, .08);
+            color: var(--accent);
+            border: 1px solid rgba(47, 93, 226, .2);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .date-tag {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .score-wrap {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .score-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .score-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ok);
+        }
+
+        /* ── Bullets ── */
+        .bullets { list-style: none; }
+
+        .bullets li {
+            padding: 10px 0 10px 24px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--fg);
+        }
+
+        .bullets li:last-child {
+            border-bottom: none
+        }
+
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 16px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .cat-data .bullets li::before {
+            background: var(--accent)
+        }
+
+        .cat-product .bullets li::before {
+            background: #38bdf8
+        }
+
+        .cat-finance .bullets li::before {
+            background: #60a5fa
+        }
+
+        .cat-customer .bullets li::before {
+            background: #a78bfa
+        }
+
+        .cat-peer .bullets li::before {
+            background: #fb923c
+        }
+
+        .cat-market .bullets li::before {
+            background: var(--accent2)
+        }
+
+        .cat-analysis .bullets li::before {
+            background: var(--ok)
+        }
+
+        .cat-risk .bullets li::before {
+            background: var(--warn)
+        }
+
+        .cat-catalyst .bullets li::before {
+            background: #f472b6
+        }
+
+        /* Catalyst special styling */
+        .cat-catalyst .bullets li {
+            background: rgba(244, 114, 182, .04);
+            border: 1px solid rgba(244, 114, 182, .12);
+            border-radius: 10px;
+            padding: 10px 12px 10px 28px !important;
+            margin-bottom: 6px;
+        }
+
+        .cat-catalyst .bullets li::before {
+            left: 10px !important;
+            top: 18px !important;
+        }
+
+        /* Customer & Peer card styling */
+        .cat-customer .bullets li,
+        .cat-peer .bullets li {
+            border-bottom: 1px solid rgba(97, 106, 125, .15);
+        }
+
+        /* Uncategorized default */
+        .cat-section:not(.cat-data):not(.cat-product):not(.cat-finance):not(.cat-customer):not(.cat-peer):not(.cat-market):not(.cat-analysis):not(.cat-risk):not(.cat-catalyst):not(.cat-moat):not(.cat-position):not(.cat-growth):not(.cat-strategy):not(.cat-product-tech):not(.cat-industry):not(.cat-competitor):not(.cat-growth-out):not(.cat-risk-strat) .bullets li::before {
+            background: var(--accent);
+        }
+
+        .cat-section:not(.cat-data):not(.cat-product):not(.cat-finance):not(.cat-customer):not(.cat-peer):not(.cat-market):not(.cat-analysis):not(.cat-risk):not(.cat-catalyst):not(.cat-moat):not(.cat-position):not(.cat-growth):not(.cat-strategy):not(.cat-product-tech):not(.cat-industry):not(.cat-competitor):not(.cat-growth-out):not(.cat-risk-strat) .cat-label {
+            color: var(--accent);
+        }
+
+        /* ── No-data ── */
+        .no-data {
+            text-align: center;
+            color: var(--muted);
+            padding: 48px 0;
+            font-size: 14px;
+            background: var(--card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 32px 24px 48px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        /* ── Print ── */
+        @media print {
+            .toolbar {
+                display: none
+            }
+
+            body {
+                background: #fff;
+                color: #1a1a1a;
+                font-size: 12px
+            }
+
+            .header {
+                background: #f5f7fa;
+                border-bottom: 2px solid #ddd;
+                padding: 16px 24px;
+                box-shadow: none
+            }
+
+            .stock-badge {
+                color: #1a56db;
+                text-shadow: none;
+                font-size: 28px
+            }
+
+            .stock-meta h1 {
+                font-size: 18px
+            }
+
+            .container {
+                padding: 12px 16px 24px
+            }
+
+            /* 每張卡片不跌頁 */
+            .item-card,
+            .mops-card,
+            .cat-section {
+                border: 1px solid #e0e0e0;
+                background: #fff;
+                box-shadow: none;
+                break-inside: avoid;
+                margin-bottom: 12px;
+                page-break-inside: avoid
+            }
+
+            /* 圖表在列印時可能造成很大空白，隅藏互動圖表 */
+            .chart-canvas-box {
+                max-height: 160px
+            }
+
+            /* 隔核 / 非即時數據警示列印時顏色展示 */
+            [style*="background:#f59e0b11"] {
+                background: #fff9e6 !important;
+                border-color: #f59e0b !important
+            }
+
+            .bullets li::before {
+                background: #666 !important
+            }
+
+            .cat-label {
+                color: #333 !important
+            }
+
+            .footer {
+                display: none
+            }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .header {
+                padding: 20px 16px;
+                gap: 14px
+            }
+
+            .stock-badge {
+                font-size: 28px
+            }
+
+            .stock-meta h1 {
+                font-size: 18px
+            }
+
+            .container {
+                padding: 16px
+            }
+
+            .item-card {
+                padding: 16px
+            }
+
+            .mops-card-header .range-label {
+                flex-basis: 100%;
+                margin-left: 0;
+                text-align: left;
+                min-width: 0;
+            }
+
+            .mops-card-header .source-badge {
+                margin-left: 0;
+            }
+        }
+
+        /* ── Finance Chart ── */
+        .chart-wrap {
+            margin: 20px 0 8px;
+            background: var(--soft-card);
+            border: 1px solid rgba(47, 93, 226, .12);
+            border-radius: 16px;
+            padding: 18px 18px 14px;
+        }
+
+        .chart-canvas-box {
+            position: relative;
+            height: 220px;
+        }
+
+        .fin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 12px;
+        }
+
+        .fin-table th {
+            color: var(--accent);
+            font-weight: 600;
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(47, 93, 226, .18);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .fin-table td {
+            color: var(--fg);
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(224, 229, 242, .8);
+            text-align: center;
+        }
+
+        .fin-table tr:last-child td {
+            border-bottom: none
+        }
+
+        .fin-table .row-label {
+            text-align: left;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* ── MOPS Standalone Card ── */
+        .mops-card {
+            background: var(--card);
+            border: 1px solid rgba(47, 93, 226, .15);
+            border-radius: var(--radius);
+            padding: 22px 26px 18px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            animation: fadeUp .35s ease both;
+        }
+
+        .mops-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .mops-card-header .range-label {
+            font-size: 11px;
+            color: var(--muted);
+            margin-left: auto;
+            flex: 1;
+            text-align: right;
+            min-width: 140px;
+        }
+
+        .mops-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .source-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        .source-badge.mops {
+            background: rgba(47, 93, 226, .12);
+            color: var(--accent);
+            border: 1px solid rgba(47, 93, 226, .25);
+        }
+
+        .source-badge.gemini,
+        .source-badge.ai {
+            background: rgba(122, 136, 240, .12);
+            color: #6c7ae0;
+            border: 1px solid rgba(122, 136, 240, .25);
+        }
+
+        /* ── Financial Warning Badges ── */
+        .fin-warnings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .fin-warn-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: .3px;
+        }
+        .fin-warn-badge.danger { background: rgba(204, 46, 74, .1); color: #b7203f; border: 1px solid rgba(204, 46, 74, .35); }
+        .fin-warn-badge.warn   { background: rgba(201, 133, 0, .15); color: #9a5b00; border: 1px solid rgba(201, 133, 0, .35); }
+        .fin-warn-badge.ok     { background: rgba(21, 149, 112, .12); color: #0c6d4f; border: 1px solid rgba(21, 149, 112, .3); }
+
+        /* ── Business Profile Card ── */
+        .profile-card {
+            background: var(--card);
+            border: 1px solid rgba(122, 136, 240, .15);
+            border-radius: var(--radius);
+            padding: 24px 26px 18px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            animation: fadeUp .35s ease .05s both;
+        }
+
+        .profile-section {
+            margin-bottom: 14px;
+        }
+
+        .profile-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .profile-section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 8px;
+        }
+
+        .seg-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .seg-name {
+            font-size: 12px;
+            color: var(--fg);
+            min-width: 90px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .seg-bar-wrap {
+            flex: 1;
+            height: 8px;
+            background: rgba(228, 232, 240, .9);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .seg-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6c7ae0, #9d84f4);
+            border-radius: 4px;
+        }
+
+        .seg-pct {
+            font-size: 11px;
+            color: #6c7ae0;
+            font-weight: 600;
+            min-width: 36px;
+            text-align: right;
+        }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 999px;
+            line-height: 1.4;
+            border: 1px solid transparent;
+        }
+
+        .chip.market {
+            background: rgba(21, 149, 112, .12);
+            color: #0c6d4f;
+            border-color: rgba(21, 149, 112, .35);
+        }
+
+        .chip.peer {
+            background: rgba(201, 133, 0, .16);
+            color: #7a4b00;
+            border-color: rgba(201, 133, 0, .35);
+        }
+
+        .profile-text {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ── Executive Summary Band ── */
+        .exec-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 0 0 24px;
+            animation: fadeUp .25s ease both;
+        }
+        @media (max-width: 700px) {
+            .exec-summary { grid-template-columns: 1fr; }
+        }
+        .exec-col {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+        }
+        .exec-col.highlight { border-top: 3px solid var(--ok); }
+        .exec-col.risk      { border-top: 3px solid var(--warn); }
+        .exec-col.watch     { border-top: 3px solid #7c3aed; }
+        .exec-col-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .exec-col.highlight .exec-col-title { color: var(--ok); }
+        .exec-col.risk      .exec-col-title { color: var(--warn); }
+        .exec-col.watch     .exec-col-title { color: #7c3aed; }
+        .exec-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .exec-row:last-child { border-bottom: none; }
+        .exec-metric {
+            font-size: 11px;
+            color: var(--muted);
+            min-width: 58px;
+            flex-shrink: 0;
+        }
+        .exec-val { font-weight: 600; color: var(--fg); flex: 1; }
+        .exec-val.up      { color: var(--ok); }
+        .exec-val.down    { color: var(--danger); }
+        .exec-val.neutral { color: var(--warn); }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="stock-badge">@@CODE@@</div>
+        <div class="stock-meta">
+            <h1>@@NAME@@</h1>
+            <div class="sub">法人說明會 · 財報重點 · AI 深度分析</div>
+        </div>
+        <div class="gen-date">報告產製時間<br>@@DATE@@</div>
+    </div>
+
+    <div class="toolbar">
+        <a class="tool-btn tool-btn-back" href="@@INDEX_LINK@@">← 回總覽</a>
+        <a class="tool-btn" href="javascript:window.print()">🖨 列印</a>
+    </div>
+
+    <div class="container">
+        <div id="items-container"></div>
+    </div>
+
+    <div class="footer">AI 輔助分析 · 資料僅供參考，不構成投資建議</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script>
+        // register datalabels plugin globally
+        Chart.register(ChartDataLabels);
+
+        const ITEMS = @@ITEMS @@;
+        const FINANCIALS = @@FINANCIALS @@;
+        const MONTHLY_REVENUE = @@MONTHLY_REVENUE@@;
+        const VALUATION = @@VALUATION@@;
+        const INSTITUTIONAL = @@INSTITUTIONAL@@;
+        const FOREIGN_HOLDING = @@FOREIGN_HOLDING@@;
+        const SCORECARD = @@SCORECARD@@;
+        const TDCC = @@TDCC@@;
+        const MOMENTUM = @@MOMENTUM@@;
+        const EARNINGS_SURPRISE = @@EARNINGS_SURPRISE@@;
+        const PEER_RESEARCH = @@PEER_RESEARCH@@;
+
+        function classify(bullets) {
+            const cats = {
+                // 合併後的 7 大分類（標準層）
+                data:     { label: '財務數據',          icon: '📊', items: [] },  // 關鍵數據 + 財務解析
+                product:  { label: '產品與客戶',        icon: '🧩', items: [] },  // 產品結構 + 主要客戶 + 市場
+                peer:     { label: '競爭態勢',          icon: '⚖️', items: [] },  // 同業比較 + 市場競爭
+                analysis: { label: '分析師觀點',        icon: '💡', items: [] },  // 分析解讀 + 策略評估
+                risk:     { label: '風險 · 關注點',    icon: '⚠️', items: [] },
+                catalyst: { label: '成長催化劑',        icon: '🚀', items: [] },  // 催化劑時程 + 成長動能
+                moat:     { label: '護城河',            icon: '🏰', items: [] },  // 競爭優勢 + 產業定位
+                // Deep Research 5 區塊（保留原有詳細分類）
+                product_tech: { label: '產品技術深度',   icon: '🔧', items: [] },
+                industry:     { label: '產業定位與市場', icon: '🗺️', items: [] },
+                competitor:   { label: '競爭對手研究',   icon: '⚔️', items: [] },
+                growth_out:   { label: '成長動能與展望', icon: '📈', items: [] },
+                risk_strat:   { label: '策略評估與風險', icon: '🛡️', items: [] }
+            };
+
+            // 【標籤】 → category key（合併映射，精確符合優先）
+            const tagMap = [
+                // 財務數據
+                ['關鍵數據',    'data'],
+                ['財務解析',    'data'],
+                ['財務',        'data'],
+                // 產品與客戶
+                ['產品結構',    'product'],
+                ['主要客戶',    'product'],
+                ['客戶/市場',   'product'],
+                ['客戶',        'product'],
+                ['市場/競爭',   'peer'],
+                ['市場',        'product'],
+                // 競爭態勢
+                ['同業比較',    'peer'],
+                ['競爭',        'peer'],
+                // 分析師觀點
+                ['分析解讀',    'analysis'],
+                ['分析',        'analysis'],
+                ['策略評估',    'analysis'],
+                ['策略',        'analysis'],
+                // 風險
+                ['風險/關注點', 'risk'],
+                ['風險',        'risk'],
+                ['關注',        'risk'],
+                ['估值與風險',  'risk'],
+                ['關鍵矛盾',    'risk'],
+                // 成長催化劑
+                ['催化劑時程',  'catalyst'],
+                ['催化劑',      'catalyst'],
+                ['成長動能',    'catalyst'],
+                ['成長',        'catalyst'],
+                // 護城河
+                ['競爭優勢',    'moat'],
+                ['產業定位',    'moat'],
+                ['投資論點',    'moat'],
+                ['倉位建議',    'moat'],
+                ['情境分析',    'moat'],
+                ['關鍵追蹤',    'moat'],
+                ['矛盾與風險',  'risk'],
+                // Deep Research 精確標籤
+                ['產品技術深度',   'product_tech'],
+                ['產品技術',       'product_tech'],
+                ['主力產品剖析',   'product_tech'],
+                ['產業定位與市場', 'industry'],
+                ['競爭對手研究',   'competitor'],
+                ['競爭對手',       'competitor'],
+                ['成長動能與展望', 'growth_out'],
+                ['策略評估與風險', 'risk_strat'],
+            ];
+
+            function tagToCat(tagName) {
+                for (const [key, cat] of tagMap) { if (tagName === key) return cat; } // exact
+                for (const [key, cat] of tagMap) { if (tagName.includes(key)) return cat; } // partial
+                return null;
+            }
+
+            let currentCat = 'analysis'; // default
+
+            bullets.forEach(b => {
+                const t = b.trim();
+                if (!t || t.length < 2) return;
+
+                // Primary: starts with 【tag】 — parse directly
+                const tagMatch = t.match(/^【([^】]+)】\s*([\s\S]*)/);
+                if (tagMatch) {
+                    const tagName = tagMatch[1].trim();
+                    const rest    = tagMatch[2].trim();
+                    const mapped  = tagToCat(tagName);
+                    if (mapped) currentCat = mapped;
+                    // Content after the tag on the same line → add as bullet item
+                    if (rest && rest.length > 5 && rest !== '（資料不足）') {
+                        cats[currentCat].items.push(rest);
+                    }
+                    return;
+                }
+
+                // Fallback keyword matching (for malformed / legacy output)
+                if (t.includes('Product Mix') || t.includes('mix shift')) { currentCat = 'product'; }
+                else if (t.includes('財務趨勢') || t.includes('財務解析')) { currentCat = 'data'; }
+                else if (t.includes('競爭對手'))  { currentCat = 'peer'; }
+                if (t.length < 5) return;
+
+                cats[currentCat].items.push(t);
+            });
+
+            return cats;
+        }
+
+        // ── Finance Chart & Table helpers ──
+        // ── Chart 1: Revenue (bar) + Margins (lines) ──
+        function buildRevenueMarginChart(chart) {
+            if (!chart || !chart.labels || !chart.labels.length) return null;
+            const canvas = document.createElement('canvas');
+            const hasOpMargin = chart.operating_margin && chart.operating_margin.some(v => v != null);
+            const datasets = [
+                {
+                    label: '營收 (十億NT$)',
+                    data: chart.revenue || [],
+                    type: 'bar',
+                    backgroundColor: 'rgba(47,93,226,.55)',
+                    borderColor: 'rgba(47,93,226,.85)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    yAxisID: 'y', order: 2,
+                    datalabels: {
+                        anchor: 'end', align: 'end',
+                        color: '#2f5de2', font: { size: 9, weight: '600' },
+                        formatter: v => v != null ? (+v).toFixed(1) : '',
+                        offset: 1
+                    }
+                },
+                {
+                    label: '毛利率 (%)',
+                    data: chart.gross_margin || [],
+                    type: 'line',
+                    borderColor: '#159570',
+                    backgroundColor: 'rgba(21,149,112,.08)',
+                    fill: true,
+                    tension: 0.35, yAxisID: 'y2', pointRadius: 5, pointBackgroundColor: '#159570',
+                    borderWidth: 2.5, order: 1,
+                    datalabels: {
+                        anchor: 'top', align: 'top',
+                        color: '#159570', font: { size: 9, weight: '600' },
+                        formatter: v => v != null ? v.toFixed(1) + '%' : '',
+                        offset: 4
+                    }
+                }
+            ];
+            if (hasOpMargin) {
+                datasets.push({
+                    label: '營業利益率 (%)',
+                    data: chart.operating_margin,
+                    type: 'line',
+                    borderColor: '#7a88f0',
+                    backgroundColor: 'transparent',
+                    tension: 0.35, yAxisID: 'y2', pointRadius: 4, pointBackgroundColor: '#7a88f0',
+                    borderWidth: 2, borderDash: [6, 3], order: 1,
+                    datalabels: { display: false }
+                });
+            }
+            new Chart(canvas, {
+                type: 'bar',
+                data: { labels: chart.labels, datasets },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    layout: { padding: { top: 24, right: 8 } },
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { labels: { color: '#616a7d', font: { size: 11 }, boxWidth: 14 } },
+                        tooltip: {
+                            backgroundColor: '#ffffff', borderColor: '#e0e5f2', borderWidth: 1,
+                            titleColor: '#1f2533', bodyColor: '#4a5772'
+                        },
+                        datalabels: {}
+                    },
+                    scales: {
+                        x: { ticks: { color: '#4a5772', font: { size: 11 } }, grid: { color: 'rgba(72,94,124,.08)' } },
+                        y: { position: 'left', ticks: { color: '#2f5de2', font: { size: 11 } }, grid: { color: 'rgba(72,94,124,.08)' }, title: { display: true, text: '營收 (十億 NT$)', color: '#2f5de2', font: { size: 11 } } },
+                        y2: { position: 'right', min: 0, max: 100, ticks: { color: '#159570', font: { size: 11 }, callback: v => v + '%' }, grid: { drawOnChartArea: false }, title: { display: true, text: '利率 (%)', color: '#159570', font: { size: 11 } } }
+                    }
+                }
+            });
+            return canvas;
+        }
+
+        // ── Chart 2: EPS dedicated bar chart ──
+        function buildEpsChart(chart) {
+            const eps = chart && chart.eps;
+            if (!eps || !eps.some(v => v != null)) return null;
+            const canvas = document.createElement('canvas');
+            const colors = eps.map((v, i) => {
+                if (v == null) return 'rgba(148,163,184,.4)';
+                const prev = i > 0 ? eps[i-1] : null;
+                if (prev != null && v > prev) return 'rgba(21,149,112,.65)';
+                if (prev != null && v < prev) return 'rgba(204,46,74,.55)';
+                return 'rgba(47,93,226,.55)';
+            });
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: chart.labels,
+                    datasets: [{
+                        label: 'EPS (NT$)',
+                        data: eps,
+                        backgroundColor: colors,
+                        borderColor: colors.map(c => c.replace(/[\d.]+\)$/, '1)')),
+                        borderWidth: 1, borderRadius: 4,
+                        datalabels: {
+                            anchor: 'end', align: 'end',
+                            color: '#c88508', font: { size: 10, weight: '700' },
+                            formatter: v => v != null ? v.toFixed(2) : '',
+                            offset: 1
+                        }
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    layout: { padding: { top: 20 } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: '#ffffff', borderColor: '#e0e5f2', borderWidth: 1, titleColor: '#1f2533', bodyColor: '#4a5772' },
+                        datalabels: {}
+                    },
+                    scales: {
+                        x: { ticks: { color: '#4a5772', font: { size: 11 } }, grid: { color: 'rgba(72,94,124,.08)' } },
+                        y: { ticks: { color: '#c88508', font: { size: 11 } }, grid: { color: 'rgba(72,94,124,.08)' }, title: { display: true, text: 'EPS (NT$)', color: '#c88508', font: { size: 11 } } }
+                    }
+                }
+            });
+            return canvas;
+        }
+
+        // ── Combined: returns container with both charts ──
+        function buildFinanceChart(chart) {
+            if (!chart || !chart.labels || !chart.labels.length) return null;
+            const wrap = document.createElement('div');
+            // Revenue + Margin chart
+            const revCanvas = buildRevenueMarginChart(chart);
+            if (revCanvas) {
+                const box1 = document.createElement('div');
+                box1.className = 'chart-canvas-box';
+                box1.appendChild(revCanvas);
+                wrap.appendChild(box1);
+            }
+            // EPS chart (separate, below)
+            const epsCanvas = buildEpsChart(chart);
+            if (epsCanvas) {
+                const label = document.createElement('div');
+                label.style.cssText = 'font-size:12px;font-weight:600;color:var(--muted);margin:16px 0 6px;letter-spacing:0.5px;';
+                label.textContent = '📈 每股盈餘 (EPS) 趨勢';
+                wrap.appendChild(label);
+                const box2 = document.createElement('div');
+                box2.className = 'chart-canvas-box';
+                box2.style.height = '180px';
+                box2.appendChild(epsCanvas);
+                wrap.appendChild(box2);
+            }
+            return wrap.children.length ? wrap : null;
+        }
+
+        function buildFinanceTable(chart) {
+            if (!chart || !chart.labels || !chart.labels.length) return null;
+            const table = document.createElement('table');
+            table.className = 'fin-table';
+            const fmt = (v, suf = '') => v != null ? (+v).toFixed(suf === '%' ? 1 : 2) + suf : '—';
+            const rows = [
+                { label: '期間', data: chart.labels },
+                { label: '營收 (十億NT$)', data: (chart.revenue || []).map(v => fmt(v)) },
+                { label: '毛利率', data: (chart.gross_margin || []).map(v => fmt(v, '%')) },
+                { label: '營業利益率', data: (chart.operating_margin || []).map(v => fmt(v, '%')) },
+                { label: 'EPS (NT$)', data: (chart.eps || []).map(v => fmt(v)) }
+            ];
+            rows.forEach(row => {
+                // 跳過全部都是 '—' 的行
+                if (row.label !== '期間' && row.data.every(v => v === '—')) return;
+                const tr = document.createElement('tr');
+                const th = document.createElement('th');
+                th.className = 'row-label'; th.textContent = row.label;
+                tr.appendChild(th);
+                row.data.forEach(val => { const td = document.createElement('td'); td.textContent = val; tr.appendChild(td); });
+                table.appendChild(tr);
+            });
+            return table;
+        }
+
+        const KPI_THRESHOLDS = @@KPI_THRESHOLDS @@ || {};
+        const NRE_KEYWORDS = ['nre', '設計', 'design', '委託', '客製'];
+        const TURNKEY_KEYWORDS = ['turnkey', '量產', '代工', 'production', '晶圓產品', '成品'];
+
+        function numberOr(value, fallback) {
+            const num = Number(value);
+            return Number.isFinite(num) ? num : fallback;
+        }
+
+        function buildThresholds(raw) {
+            const src = raw || {};
+            return {
+                gmDropDanger: numberOr(src.gm_drop_danger_quarters, 3),
+                gmDropWarn: numberOr(src.gm_drop_warn_quarters, 2),
+                gmReboundMinDelta: numberOr(src.gm_rebound_min_delta, 0),
+                revenueQoqOk: numberOr(src.revenue_qoq_ok_pct, 30),
+                revenueQoqWarn: numberOr(src.revenue_qoq_warn_pct, -20),
+                monthlyMomOk: numberOr(src.monthly_mom_ok_pct, 10),
+                monthlyMomWarn: numberOr(src.monthly_mom_warn_pct, -15),
+                nreHigh: numberOr(src.nre_high_pct, 40),
+                nreLow: numberOr(src.nre_low_pct, 18),
+                nreDeltaTrigger: numberOr(src.nre_delta_trigger_pct, 8),
+                turnkeyHigh: numberOr(src.turnkey_high_pct, 75)
+            };
+        }
+
+        const KPI_T = buildThresholds(KPI_THRESHOLDS);
+
+        function collectSegmentSnapshots(items, limit = 2) {
+            const snaps = [];
+            if (!Array.isArray(items)) return snaps;
+            for (const item of items) {
+                const segs = item && item.chart && Array.isArray(item.chart.segments) ? item.chart.segments : null;
+                if (segs && segs.length) {
+                    snaps.push({ period: item.date || '', segments: segs });
+                    if (snaps.length >= limit) break;
+                }
+            }
+            return snaps;
+        }
+
+        function computeSegmentShare(snapshot, keywords) {
+            if (!snapshot || !Array.isArray(snapshot.segments) || !snapshot.segments.length) return 0;
+            const totalRaw = snapshot.segments.reduce((sum, seg) => {
+                const pct = Number(seg && seg.pct);
+                return sum + (Number.isFinite(pct) ? pct : 0);
+            }, 0);
+            const scale = totalRaw > 0 ? 100 / totalRaw : 1;
+            return snapshot.segments.reduce((sum, seg) => {
+                const pct = Number(seg && seg.pct);
+                if (!Number.isFinite(pct)) return sum;
+                const name = (seg.name || '').toString().toLowerCase();
+                return keywords.some(key => name.includes(key)) ? sum + pct * scale : sum;
+            }, 0);
+        }
+
+        function computeFinWarnings(fin, monthlyRevenue, items) {
+            const badges = [];
+            const labels = (fin && fin.labels) || [];
+            const gm = (fin && fin.gross_margin) || [];
+            const rev = (fin && fin.revenue) || [];
+            const n = labels.length;
+            let gmDropCount = 0;
+
+            if (n >= 2) {
+                for (let i = n - 1; i >= 1; i--) {
+                    const cur = Number(gm[i]);
+                    const prev = Number(gm[i - 1]);
+                    if (Number.isFinite(cur) && Number.isFinite(prev) && cur < prev) gmDropCount++;
+                    else break;
+                }
+                const latest = Number(gm[n - 1]);
+                const prevVal = Number(gm[n - 2]);
+                const gmDelta = (Number.isFinite(latest) && Number.isFinite(prevVal)) ? (latest - prevVal) : null;
+                if (gmDropCount >= KPI_T.gmDropDanger) {
+                    badges.push({ cls: 'danger', text: `🔴 毛利率連跌 ${gmDropCount} 季${gmDelta != null ? ` (${gmDelta >= 0 ? '+' : ''}${gmDelta.toFixed(1)}ppt)` : ''}` });
+                } else if (gmDropCount >= KPI_T.gmDropWarn && gmDropCount > 0) {
+                    badges.push({ cls: 'warn', text: `🟡 毛利率連跌 ${gmDropCount} 季${gmDelta != null ? ` (${gmDelta >= 0 ? '+' : ''}${gmDelta.toFixed(1)}ppt)` : ''}` });
+                } else if (gmDropCount === 0 && gmDelta != null && gmDelta > KPI_T.gmReboundMinDelta) {
+                    badges.push({ cls: 'ok', text: `🟢 毛利率回升 (+${gmDelta.toFixed(1)}ppt)` });
+                }
+
+                const revCur = Number(rev[n - 1]);
+                const revPrev = Number(rev[n - 2]);
+                if (Number.isFinite(revCur) && Number.isFinite(revPrev) && revPrev !== 0) {
+                    const qoq = (revCur / revPrev - 1) * 100;
+                    if (qoq >= KPI_T.revenueQoqOk) badges.push({ cls: 'ok', text: `🟢 營收 QoQ +${qoq.toFixed(0)}%` });
+                    else if (qoq <= KPI_T.revenueQoqWarn) badges.push({ cls: 'warn', text: `🟡 營收 QoQ ${qoq.toFixed(0)}%` });
+                }
+            }
+
+            if (monthlyRevenue && Array.isArray(monthlyRevenue.revenue) && monthlyRevenue.revenue.length >= 2) {
+                const arr = monthlyRevenue.revenue;
+                const len = arr.length;
+                const latest = Number(arr[len - 1]);
+                const prev = Number(arr[len - 2]);
+                if (Number.isFinite(latest) && Number.isFinite(prev) && prev !== 0) {
+                    const mom = (latest / prev - 1) * 100;
+                    if (mom <= KPI_T.monthlyMomWarn) badges.push({ cls: 'warn', text: `🟡 月營收 MoM ${mom.toFixed(0)}%` });
+                    else if (mom >= KPI_T.monthlyMomOk) badges.push({ cls: 'ok', text: `🟢 月營收 MoM +${mom.toFixed(0)}%` });
+                }
+            }
+
+            const snapshots = collectSegmentSnapshots(items, 2);
+            if (snapshots.length) {
+                const latest = snapshots[0];
+                const prev = snapshots[1];
+                const nreShare = computeSegmentShare(latest, NRE_KEYWORDS);
+                const prevNre = prev ? computeSegmentShare(prev, NRE_KEYWORDS) : null;
+                const turnkeyShare = computeSegmentShare(latest, TURNKEY_KEYWORDS);
+                if (nreShare > 0) {
+                    if (nreShare >= KPI_T.nreHigh) {
+                        badges.push({ cls: 'ok', text: `🟢 NRE 佔比 ${Math.round(nreShare)}%（高毛利支撐）` });
+                    } else if (nreShare <= KPI_T.nreLow) {
+                        const severe = gmDropCount >= KPI_T.gmDropDanger ? 'danger' : 'warn';
+                        const icon = severe === 'danger' ? '🔴' : '🟡';
+                        badges.push({ cls: severe, text: `${icon} NRE 僅 ${Math.round(nreShare)}%（量產壓力）` });
+                    }
+                    if (prev && prevNre != null && Math.abs(nreShare - prevNre) >= KPI_T.nreDeltaTrigger) {
+                        const delta = nreShare - prevNre;
+                        badges.push({
+                            cls: delta >= 0 ? 'ok' : 'warn',
+                            text: `${delta >= 0 ? '🟢' : '🟡'} NRE 變化 ${delta >= 0 ? '+' : ''}${Math.round(delta)}ppt`
+                        });
+                    }
+                } else if (latest.segments && latest.segments.length) {
+                    badges.push({ cls: 'warn', text: '🟡 未揭露 NRE 佔比' });
+                }
+                if (turnkeyShare >= KPI_T.turnkeyHigh) {
+                    badges.push({ cls: 'warn', text: `🟡 Turnkey 佔比 ${Math.round(turnkeyShare)}%（低毛利 mix）` });
+                }
+            }
+            return badges.slice(0, 5);
+        }
+
+        // ── 獨立 MOPS 財報卡片（不依賴 AI 分類邏輯）──
+        function buildFinWarnings(fin) {
+            return computeFinWarnings(fin, MONTHLY_REVENUE, ITEMS);
+        }
+
+        function buildMopsCard(container) {
+            if (!FINANCIALS || !FINANCIALS.labels || !FINANCIALS.labels.length) return;
+            const isMops = FINANCIALS.source === 'MOPS';
+            const badgeClass = isMops ? 'mops' : 'ai';
+            const badgeText = isMops ? '📡 MOPS 公開資訊觀測站' : '🤖 AI 輔助分析';
+            const qCount = FINANCIALS.labels.length;
+
+            const card = document.createElement('div');
+            card.className = 'mops-card';
+            const header = document.createElement('div');
+            header.className = 'mops-card-header';
+            header.innerHTML = `
+                <span class="mops-card-title">📊 近期財務表現（季度數據）</span>
+                <span class="range-label">最近 ${qCount} 季</span>
+                <span class="source-badge ${badgeClass}">${badgeText}</span>
+            `;
+            // 財務警示 badges
+            const warnBadges = buildFinWarnings(FINANCIALS);
+            card.appendChild(header);
+            if (warnBadges.length) {
+                const wDiv = document.createElement('div');
+                wDiv.className = 'fin-warnings';
+                warnBadges.forEach(b => {
+                    const span = document.createElement('span');
+                    span.className = 'fin-warn-badge ' + b.cls;
+                    span.textContent = b.text;
+                    wDiv.appendChild(span);
+                });
+                card.appendChild(wDiv);
+            }
+
+            const wrap = document.createElement('div');
+            wrap.className = 'chart-wrap';
+            wrap.style.margin = '0';
+            const chartsContainer = buildFinanceChart(FINANCIALS);
+            if (!chartsContainer) return;
+            wrap.appendChild(chartsContainer);
+            const tbl = buildFinanceTable(FINANCIALS);
+            if (tbl) wrap.appendChild(tbl);
+
+            card.appendChild(wrap);
+            container.appendChild(card);
+        }
+
+        function buildProfileCard(container) {
+            // Collect segments from ALL items keyed by period (stacked bar per quarter)
+            const periodOrder = [];
+            const periodSegments = {}; // period → {segName: pct}
+            let endMarkets = [], namedPeers = [], customers = '';
+            let hasSegData = false;
+
+            for (const item of (ITEMS || [])) {
+                const c = item.chart;
+                if (!c) continue;
+                if (c.end_markets && c.end_markets.length && !endMarkets.length) endMarkets = c.end_markets;
+                if (c.named_peers && c.named_peers.length && !namedPeers.length) namedPeers = c.named_peers;
+                if (c.customers && !customers) customers = c.customers;
+                if (!c.segments || !c.segments.length) continue;
+                const period = item.date || '未知期間';
+                if (!periodSegments[period]) {
+                    periodSegments[period] = {};
+                    periodOrder.push(period);
+                }
+                for (const seg of c.segments) {
+                    if (seg.name && seg.pct != null && periodSegments[period][seg.name] == null)
+                        periodSegments[period][seg.name] = Number(seg.pct);
+                }
+                hasSegData = true;
+            }
+
+            const hasChips = endMarkets.length > 0 || namedPeers.length > 0 || !!customers;
+            if (!hasSegData && !hasChips) return;
+
+            const card = document.createElement('div');
+            card.className = 'profile-card';
+            card.innerHTML = `<div class="mops-card-header">
+                <span class="mops-card-title">🏭 業務結構</span>
+                <span class="source-badge ai">AI 從法說提取</span>
+            </div>`;
+
+            // Build stacked bar chart across all periods
+            if (hasSegData && periodOrder.length > 0) {
+                // Union of all segment names (preserve insertion order)
+                const segNamesSet = new Set();
+                const segNames = [];
+                for (const p of periodOrder) {
+                    for (const name of Object.keys(periodSegments[p])) {
+                        if (!segNamesSet.has(name)) { segNamesSet.add(name); segNames.push(name); }
+                    }
+                }
+                // Compute per-period totals to detect incomplete data
+                let maxPeriodTotal = 0;
+                for (const p of periodOrder) {
+                    let pTotal = 0;
+                    for (const v of Object.values(periodSegments[p])) { pTotal += (v || 0); }
+                    if (pTotal > maxPeriodTotal) maxPeriodTotal = pTotal;
+                }
+                const yMax = maxPeriodTotal >= 85 ? 100 : Math.ceil(maxPeriodTotal / 10) * 10 + 10;
+                const isIncomplete = maxPeriodTotal < 85;
+
+                const palette = ['#7a88f0','#159570','#c88508','#cc2e4a','#2f5de2','#c084fc','#fb923c','#2dd4bf','#a78bfa','#facc15'];
+                const datasets = segNames.map((name, i) => ({
+                    label: name,
+                    data: periodOrder.map(p => periodSegments[p][name] ?? null),
+                    backgroundColor: palette[i % palette.length] + 'BB',
+                    borderColor: palette[i % palette.length],
+                    borderWidth: 1,
+                    borderRadius: 2,
+                    stack: 'stack0',
+                    datalabels: {
+                        anchor: 'center', align: 'center',
+                        color: '#fff',
+                        font: { size: 9, weight: '600' },
+                        formatter: v => (v != null && v >= 5) ? v + '%' : ''
+                    }
+                }));
+
+                if (isIncomplete) {
+                    const note = document.createElement('div');
+                    note.style.cssText = 'font-size:.72rem;color:#b45309;background:#fef3c7;padding:4px 10px;border-radius:6px;margin-bottom:6px;';
+                    note.textContent = `⚠ 業務結構資料不完整（僅佔 ${Math.round(maxPeriodTotal)}%），部分業務線未被 AI 提取`;
+                    card.appendChild(note);
+                }
+
+                const wrap = document.createElement('div');
+                wrap.className = 'chart-wrap';
+                wrap.style.margin = '0';
+                const box = document.createElement('div');
+                box.className = 'chart-canvas-box';
+                const canvas = document.createElement('canvas');
+                new Chart(canvas, {
+                    type: 'bar',
+                    data: { labels: periodOrder, datasets },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        layout: { padding: { top: 16, right: 8 } },
+                        plugins: {
+                            legend: { labels: { color: '#616a7d', font: { size: 11 }, boxWidth: 14 } },
+                            tooltip: {
+                                backgroundColor: '#ffffff', borderColor: '#e0e5f2', borderWidth: 1,
+                                titleColor: '#1f2533', bodyColor: '#4a5772',
+                                callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw != null ? ctx.raw + '%' : '—'}` }
+                            },
+                            datalabels: {}
+                        },
+                        scales: {
+                            x: { stacked: true, ticks: { color: '#4a5772', font: { size: 10 } }, grid: { color: 'rgba(72,94,124,.12)' } },
+                            y: {
+                                stacked: true, min: 0, max: yMax,
+                                ticks: { color: '#616a7d', font: { size: 10 }, callback: v => v + '%' },
+                                grid: { color: 'rgba(72,94,124,.12)' }
+                            }
+                        }
+                    }
+                });
+                box.appendChild(canvas);
+                wrap.appendChild(box);
+                card.appendChild(wrap);
+            }
+
+            // Chip tags below chart
+            let chipsHtml = '';
+            if (endMarkets.length > 0) {
+                chipsHtml += `<div class="profile-section">
+                    <div class="profile-section-label">終端市場</div>
+                    <div class="chip-list">
+                        ${endMarkets.map(m => `<span class="chip market">${m}</span>`).join('')}
+                    </div>
+                </div>`;
+            }
+            if (namedPeers.length > 0) {
+                chipsHtml += `<div class="profile-section">
+                    <div class="profile-section-label">提及同業</div>
+                    <div class="chip-list">
+                        ${namedPeers.map(p => `<span class="chip peer">${p}</span>`).join('')}
+                    </div>
+                </div>`;
+            }
+            if (customers) {
+                chipsHtml += `<div class="profile-section">
+                    <div class="profile-section-label">客戶</div>
+                    <div class="profile-text">${customers}</div>
+                </div>`;
+            }
+            if (chipsHtml) {
+                const chipsDiv = document.createElement('div');
+                chipsDiv.innerHTML = chipsHtml;
+                card.appendChild(chipsDiv);
+            }
+
+            container.appendChild(card);
+        }
+
+        function buildMonthlyRevenueCard(container) {
+            if (!MONTHLY_REVENUE || !MONTHLY_REVENUE.labels || !MONTHLY_REVENUE.labels.length) return;
+            const labs    = MONTHLY_REVENUE.labels;   // ["2025-03", ...]
+            const revData = MONTHLY_REVENUE.revenue;  // 百萬元
+            const yoyData = MONTHLY_REVENUE.yoy;      // % or null
+
+            const card = document.createElement('div');
+            card.className = 'mops-card';
+            const header = document.createElement('div');
+            header.className = 'mops-card-header';
+            header.innerHTML = `
+                <span class="mops-card-title">📅 月營收走勢（近 ${labs.length} 個月）</span>
+                <span class="range-label">${labs[0]} ─ ${labs[labs.length - 1]}</span>
+                <span class="source-badge mops">FinMind</span>
+            `;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'chart-wrap';
+            wrap.style.margin = '0';
+            const box = document.createElement('div');
+            box.className = 'chart-canvas-box';
+
+            const canvas = document.createElement('canvas');
+            const hasYoy = Array.isArray(yoyData) && yoyData.some(v => v != null);
+            const datasets = [
+                {
+                    label: '月營收 (百萬NT$)',
+                    data: revData,
+                    type: 'bar',
+                    backgroundColor: 'rgba(47,93,226,.5)',
+                    borderColor: 'rgba(47,93,226,.85)',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    yAxisID: 'y', order: 2,
+                    datalabels: {
+                        anchor: 'end', align: 'end',
+                        color: '#2f5de2', font: { size: 8, weight: '600' },
+                        formatter: v => v != null ? (+v).toLocaleString(undefined, {maximumFractionDigits: 0}) : '',
+                        offset: 1
+                    }
+                }
+            ];
+            if (hasYoy) {
+                // YoY color per point: green if positive, red if negative
+                const yoyPointColors = yoyData.map(v => v != null && v >= 0 ? '#159570' : '#cc2e4a');
+                datasets.push({
+                    label: 'YoY %',
+                    data: yoyData,
+                    type: 'line',
+                    borderColor: '#616a7d',
+                    backgroundColor: 'transparent',
+                    segment: { borderColor: ctx => {
+                        const v = ctx.p1.raw;
+                        return v != null && v >= 0 ? '#159570' : '#cc2e4a';
+                    }},
+                    tension: 0.35,
+                    yAxisID: 'y2',
+                    pointRadius: 5,
+                    pointBackgroundColor: yoyPointColors,
+                    borderWidth: 2.5,
+                    borderDash: [],
+                    order: 1,
+                    datalabels: {
+                        anchor: ctx => (ctx.raw || 0) >= 0 ? 'end' : 'start',
+                        align: ctx => (ctx.raw || 0) >= 0 ? 'top' : 'bottom',
+                        color: ctx => (ctx.raw || 0) >= 0 ? '#159570' : '#cc2e4a',
+                        font: { size: 9, weight: '700' },
+                        formatter: v => v != null ? (v > 0 ? '+' : '') + v.toFixed(1) + '%' : '',
+                        offset: 4
+                    }
+                });
+            }
+            new Chart(canvas, {
+                type: 'bar',
+                data: { labels: labs, datasets },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    layout: { padding: { top: 20, right: 8 } },
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { labels: { color: '#616a7d', font: { size: 11 }, boxWidth: 14 } },
+                        tooltip: { backgroundColor: '#ffffff', borderColor: '#e0e5f2', borderWidth: 1, titleColor: '#1f2533', bodyColor: '#4a5772' },
+                        datalabels: {}  // per-dataset
+                    },
+                    scales: {
+                        x: { ticks: { color: '#4a5772', font: { size: 10 } }, grid: { color: 'rgba(72,94,124,.12)' } },
+                        y: {
+                            position: 'left',
+                            ticks: { color: '#2f5de2', font: { size: 10 } },
+                            grid: { color: 'rgba(72,94,124,.12)' },
+                            title: { display: true, text: '百萬 NT$', color: '#2f5de2', font: { size: 10 } }
+                        },
+                        y2: {
+                            display: hasYoy,
+                            position: 'right',
+                            ticks: { color: '#159570', font: { size: 10 }, callback: v => v != null ? v.toFixed(1) + '%' : '' },
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'YoY %', color: '#159570', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            box.appendChild(canvas);
+            wrap.appendChild(box);
+
+            // Summary table: 最新 3 個月快覽
+            const recent = labs.slice(-3);
+            const tbl = document.createElement('table');
+            tbl.className = 'fin-table';
+            const fmt = v => v != null ? (+v).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—';
+            const fmtYoy = v => v != null ? (v > 0 ? '+' : '') + v.toFixed(1) + '%' : '—';
+            [{ label: '月份', data: recent },
+             { label: '月營收(百萬)', data: recent.map((_, i) => fmt(revData[labs.length - 3 + i])) },
+             { label: 'YoY %',       data: recent.map((_, i) => fmtYoy(yoyData ? yoyData[labs.length - 3 + i] : null)) }
+            ].forEach(row => {
+                const tr = document.createElement('tr');
+                const th = document.createElement('th'); th.className = 'row-label'; th.textContent = row.label;
+                tr.appendChild(th);
+                row.data.forEach(val => { const td = document.createElement('td'); td.textContent = val; tr.appendChild(td); });
+                tbl.appendChild(tr);
+            });
+            wrap.appendChild(tbl);
+
+            card.appendChild(header);
+            card.appendChild(wrap);
+            container.appendChild(card);
+        }
+
+        function buildPeerResearchCard(container) {
+            if (!PEER_RESEARCH || !PEER_RESEARCH.sections || !PEER_RESEARCH.sections.length) return;
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.style.cssText = 'margin-bottom:20px;';
+            const comps = (PEER_RESEARCH.competitors_analyzed || []).join('、');
+
+            // ── Header ──
+            card.innerHTML = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">'
+                + '<span style="font-size:1.3rem;">⚔️</span>'
+                + '<span style="font-size:1rem;font-weight:700;">專家級競品研究</span>'
+                + '<span style="font-size:.72rem;padding:3px 10px;border-radius:999px;'
+                + 'background:rgba(124,58,237,.1);color:#7c3aed;font-weight:600;">'
+                + 'vs ' + comps + '</span></div>';
+
+            // ── Comparison Summary Table（從 VALUATION.peers 提取）──
+            const peers = (VALUATION && VALUATION.peers) || [];
+            if (peers.length > 0) {
+                const mainName = '@@NAME@@';
+                const fmt = (v, s) => v != null ? v.toFixed(1) + (s||'') : '—';
+                const fwPe = VALUATION.pe_forward;
+                const mainPe = fwPe != null ? fwPe : VALUATION.pe;
+                let rows = [{name: mainName, pe: mainPe, pb: VALUATION.pb, dy: VALUATION.dy, isMain: true}];
+                for (const p of peers) rows.push({name: p.name + (p.foreign ? ' 🌐' : ''), pe: p.pe, pb: p.pb, dy: p.dy});
+                const peClr = v => v == null ? '' : v > 30 ? 'color:#f87171' : v < 15 ? 'color:#4ade80' : '';
+                const pbClr = v => v == null ? '' : v > 5 ? 'color:#f87171' : v < 1.5 ? 'color:#4ade80' : '';
+                const dyClr = v => v == null ? '' : v > 4 ? 'color:#4ade80' : v < 1.5 ? 'color:#f87171' : '';
+                let tbl = '<table style="width:100%;border-collapse:collapse;font-size:.78rem;margin-bottom:16px;">'
+                    + '<thead><tr style="border-bottom:2px solid var(--border);">'
+                    + '<th style="text-align:left;padding:6px 8px;font-weight:600;">公司</th>'
+                    + '<th style="text-align:right;padding:6px 8px;font-weight:600;">PE</th>'
+                    + '<th style="text-align:right;padding:6px 8px;font-weight:600;">PB</th>'
+                    + '<th style="text-align:right;padding:6px 8px;font-weight:600;">殖利率%</th>'
+                    + '</tr></thead><tbody>';
+                for (const r of rows) {
+                    const bg = r.isMain ? 'background:rgba(47,93,226,.06);font-weight:600;' : '';
+                    tbl += '<tr style="border-bottom:1px solid var(--border);' + bg + '">'
+                        + '<td style="padding:5px 8px;">' + r.name + (r.isMain ? ' ★' : '') + '</td>'
+                        + '<td style="padding:5px 8px;text-align:right;' + peClr(r.pe) + '">' + fmt(r.pe,'x') + '</td>'
+                        + '<td style="padding:5px 8px;text-align:right;' + pbClr(r.pb) + '">' + fmt(r.pb,'x') + '</td>'
+                        + '<td style="padding:5px 8px;text-align:right;' + dyClr(r.dy) + '">' + fmt(r.dy,'%') + '</td>'
+                        + '</tr>';
+                }
+                tbl += '</tbody></table>';
+                const tblDiv = document.createElement('div');
+                tblDiv.innerHTML = '<div style="font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:6px;">📊 估值快覽</div>' + tbl;
+                card.appendChild(tblDiv);
+            }
+
+            // ── Section colors ──
+            const secColors = {
+                'core_tech': '#059669', 'product_spec': '#0d9488',
+                'tech_roadmap': '#0284c7',
+                'financial_compare': '#2563eb', 'moat': '#7c3aed',
+                'supply_chain': '#0891b2', 'positioning': '#6366f1',
+                'regulatory': '#dc2626', 'threats': '#ea580c'
+            };
+
+            // ── Collapsible Sections ──
+            const _prId = 'pr_' + Date.now();
+            PEER_RESEARCH.sections.forEach((sec, idx) => {
+                if (!sec.bullets || !sec.bullets.length) return;
+                const icon = sec.icon || '📋';
+                const title = sec.title || '';
+                const key = sec.key || '';
+                const color = secColors[key] || 'var(--accent)';
+                const expanded = idx < 3;
+                const secDiv = document.createElement('div');
+                secDiv.style.cssText = 'margin-bottom:2px;border:1px solid var(--border);border-radius:10px;overflow:hidden;';
+                const headId = _prId + '_h' + idx;
+                const bodyId = _prId + '_b' + idx;
+                let bulletsHtml = '';
+                for (const b of sec.bullets) {
+                    bulletsHtml += '<li style="position:relative;padding-left:14px;margin-bottom:5px;'
+                        + 'font-size:.8rem;line-height:1.6;">'
+                        + '<span style="position:absolute;left:0;top:8px;width:5px;height:5px;'
+                        + 'border-radius:50%;background:' + color + ';"></span>'
+                        + b + '</li>';
+                }
+                secDiv.innerHTML = '<div id="' + headId + '" style="display:flex;align-items:center;gap:8px;'
+                    + 'padding:10px 14px;cursor:pointer;user-select:none;'
+                    + 'background:rgba(0,0,0,.02);" onclick="(function(){var b=document.getElementById(\'' + bodyId + '\');'
+                    + 'var a=document.getElementById(\'' + headId + '_arr\');'
+                    + 'if(b.style.display===\'none\'){b.style.display=\'block\';a.textContent=\'▾\'}else{b.style.display=\'none\';a.textContent=\'▸\'}})()">'
+                    + '<span id="' + headId + '_arr" style="font-size:.7rem;color:var(--muted);width:12px;">' + (expanded ? '▾' : '▸') + '</span>'
+                    + '<span style="font-size:.82rem;">' + icon + '</span>'
+                    + '<span style="font-size:.8rem;font-weight:600;color:' + color + ';">' + title + '</span>'
+                    + '<span style="font-size:.68rem;color:var(--muted);margin-left:auto;">' + sec.bullets.length + ' 條</span>'
+                    + '</div>'
+                    + '<div id="' + bodyId + '" style="padding:8px 14px 12px;display:' + (expanded ? 'block' : 'none') + ';">'
+                    + '<ul style="list-style:none;padding:0;margin:0;">' + bulletsHtml + '</ul></div>';
+                card.appendChild(secDiv);
+            });
+
+            container.appendChild(card);
+        }
+
+        function buildValuationCard(container) {
+            if (!VALUATION || (!VALUATION.pe && !VALUATION.pb && !VALUATION.dy)) return;
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.style.cssText = 'margin-bottom:20px;';
+            const fmt = (v, suffix='') => v != null ? v.toFixed(1) + suffix : '—';
+            const fmt2 = (v) => v != null ? v.toFixed(2) : '—';
+            // PE signal（以 Forward PE 優先判斷，無則用 Trailing）
+            const fwPe = VALUATION.pe_forward;
+            const peRef = fwPe != null ? fwPe : VALUATION.pe;
+            const peColor = peRef != null ? (peRef > 30 ? '#f87171' : peRef < 15 ? '#4ade80' : '#facc15') : '#94a3b8';
+            const peSignal = peRef != null ? (peRef > 35 ? '偏貴' : peRef > 25 ? '中高' : peRef > 15 ? '合理' : '偏低') : '';
+            // Forward PE 獨立顏色
+            const fwColor = fwPe != null ? (fwPe > 30 ? '#f87171' : fwPe < 15 ? '#4ade80' : '#facc15') : '#94a3b8';
+            const fwLabel = VALUATION.latest_q_label || '';
+            // PB signal
+            const pbColor = VALUATION.pb != null ? (VALUATION.pb > 5 ? '#f87171' : VALUATION.pb < 1.5 ? '#4ade80' : '#facc15') : '#94a3b8';
+            const pbSignal = VALUATION.pb != null ? (VALUATION.pb > 6 ? '偏貴' : VALUATION.pb > 3 ? '中高' : VALUATION.pb > 1.5 ? '合理' : '偏低') : '';
+            // DY signal
+            const dyColor = VALUATION.dy != null ? (VALUATION.dy > 4 ? '#4ade80' : VALUATION.dy < 1.5 ? '#f87171' : '#facc15') : '#94a3b8';
+            const dySignal = VALUATION.dy != null ? (VALUATION.dy > 5 ? '高殖利率' : VALUATION.dy > 3 ? '中等' : VALUATION.dy > 1.5 ? '偏低' : '極低') : '';
+
+            // PE 子標籤（Trailing vs Forward，有 Forward PE 時才顯示）
+            const peSubHtml = fwPe != null && VALUATION.pe != null ? `
+                <div style="font-size:.65rem;color:var(--muted);margin-top:6px;border-top:1px solid var(--border);padding-top:5px;">
+                    <div>Trailing: ${fmt(VALUATION.pe,'x')}</div>
+                    <div style="color:${fwColor};font-weight:600;">年化(${fwLabel}): ${fmt(fwPe,'x')}</div>
+                </div>` : '';
+
+            // EPS 子卡片（有最近季 EPS 時顯示）
+            let epsCardHtml = '';
+            if (VALUATION.latest_q_eps != null) {
+                const epsColor = VALUATION.latest_q_eps > 0 ? '#4ade80' : VALUATION.latest_q_eps < 0 ? '#f87171' : '#94a3b8';
+                const t4qInfo = VALUATION.trailing_4q_eps != null
+                    ? ` · 近${VALUATION.trailing_4q_count||4}季合計 ${fmt2(VALUATION.trailing_4q_eps)}`
+                    : '';
+                epsCardHtml = `
+                    <div style="flex:1;min-width:120px;background:var(--soft-card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-align:center;">
+                        <div style="font-size:.72rem;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;">最近季 EPS</div>
+                        <div style="font-size:1.5rem;font-weight:800;color:${epsColor};line-height:1.2;">${fmt2(VALUATION.latest_q_eps)}</div>
+                        <div style="font-size:.65rem;color:var(--muted);margin-top:4px;">${fwLabel}${t4qInfo}</div>
+                    </div>`;
+            }
+
+            // PE 主數字：有 Forward PE 時顯示年化PE，無則顯示 Trailing PE
+            const peMainValue = fwPe != null ? fwPe : VALUATION.pe;
+            const peMainColor = fwPe != null ? fwColor : peColor;
+            const peMainLabel = fwPe != null ? '本益比 P/E (年化)' : '本益比 P/E';
+
+            card.innerHTML = `
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+                    <span style="font-size:1.2em;">📐</span>
+                    <span style="font-weight:700;color:var(--fg);">估值概覽</span>
+                    <span style="font-size:.75rem;color:var(--muted);margin-left:auto;">TWSE OpenData</span>
+                </div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:120px;background:var(--soft-card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-align:center;">
+                        <div style="font-size:.72rem;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;">${peMainLabel}</div>
+                        <div style="font-size:1.8rem;font-weight:800;color:${peMainColor};line-height:1.2;">${fmt(peMainValue, 'x')}</div>
+                        <div style="font-size:.7rem;color:${peColor};margin-top:4px;font-weight:600;">${peSignal}</div>
+                        ${peSubHtml}
+                    </div>
+                    <div style="flex:1;min-width:120px;background:var(--soft-card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-align:center;">
+                        <div style="font-size:.72rem;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;">股價淨值比 P/B</div>
+                        <div style="font-size:1.8rem;font-weight:800;color:${pbColor};line-height:1.2;">${fmt(VALUATION.pb, 'x')}</div>
+                        <div style="font-size:.7rem;color:${pbColor};margin-top:4px;font-weight:600;">${pbSignal}</div>
+                    </div>
+                    <div style="flex:1;min-width:120px;background:var(--soft-card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-align:center;">
+                        <div style="font-size:.72rem;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;">殖利率</div>
+                        <div style="font-size:1.8rem;font-weight:800;color:${dyColor};line-height:1.2;">${fmt(VALUATION.dy, '%')}</div>
+                        <div style="font-size:.7rem;color:${dyColor};margin-top:4px;font-weight:600;">${dySignal}</div>
+                    </div>
+                    ${epsCardHtml}
+                </div>
+            `;
+
+            // 同業估值比較表（如有 peers 資料）
+            const peers = (VALUATION && VALUATION.peers) || [];
+            if (peers.length > 0) {
+                const section = document.createElement('div');
+                section.style.cssText = 'margin-top:16px;border-top:1px solid var(--border);padding-top:14px;';
+                let tHtml = `
+                    <div style="font-size:.8rem;font-weight:600;color:var(--fg);margin-bottom:8px;">📊 同業估值比較</div>
+                    <table style="width:100%;font-size:.78rem;border-collapse:collapse;">
+                    <thead><tr style="color:var(--muted);border-bottom:1px solid var(--border);">
+                        <th style="text-align:left;padding:4px 8px;">公司</th>
+                        <th style="text-align:right;padding:4px 8px;">PE</th>
+                        <th style="text-align:right;padding:4px 8px;">PB</th>
+                        <th style="text-align:right;padding:4px 8px;">殖利率</th>
+                    </tr></thead><tbody>`;
+                // 自身（highlight）
+                tHtml += `<tr style="background:rgba(47,93,226,0.08);font-weight:600;">
+                    <td style="padding:4px 8px;">${VALUATION.name||'本公司'} ★</td>
+                    <td style="text-align:right;padding:4px 8px;">${VALUATION.pe!=null?VALUATION.pe.toFixed(1)+'x':'—'}</td>
+                    <td style="text-align:right;padding:4px 8px;">${VALUATION.pb!=null?VALUATION.pb.toFixed(1)+'x':'—'}</td>
+                    <td style="text-align:right;padding:4px 8px;">${VALUATION.dy!=null?VALUATION.dy.toFixed(1)+'%':'—'}</td>
+                </tr>`;
+                for (const p of peers) {
+                    const isForeign = p.foreign || false;
+                    const codeDisp = isForeign
+                        ? `<span style="color:var(--muted);font-size:.72rem;">${p.code}</span>`
+                        : p.code;
+                    tHtml += `<tr style="border-bottom:1px solid var(--border);${isForeign?'opacity:.75;':''}">
+                        <td style="padding:4px 8px;">${p.name}(${codeDisp}) ${isForeign?'🌐':''}</td>
+                        <td style="text-align:right;padding:4px 8px;">${p.pe!=null?p.pe.toFixed(1)+'x':'—'}</td>
+                        <td style="text-align:right;padding:4px 8px;">${p.pb!=null?p.pb.toFixed(1)+'x':'—'}</td>
+                        <td style="text-align:right;padding:4px 8px;">${p.dy!=null?p.dy.toFixed(1)+'%':'—'}</td>
+                    </tr>`;
+                }
+                tHtml += '</tbody></table>';
+                section.innerHTML = tHtml;
+                card.appendChild(section);
+            }
+
+            container.appendChild(card);
+        }
+
+        function buildScorecardCard(container) {
+            if (!SCORECARD || !SCORECARD.dimensions) return;
+
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.style.cssText = 'margin-bottom:20px;';
+
+            const total = SCORECARD.total || 0;
+            const dims = SCORECARD.dimensions;
+
+            // 總分色彩
+            const totalColor = total >= 75 ? '#159570' : total >= 55 ? '#c98500' : '#cc2e4a';
+            const totalLabel = total >= 80 ? '優異' : total >= 65 ? '良好' : total >= 50 ? '中性' : total >= 35 ? '偏弱' : '警戒';
+
+            // 維度順序
+            const dimOrder = ['earnings', 'flow', 'valuation', 'momentum', 'management'];
+            const dimColors = {
+                earnings: '#2f5de2', flow: '#159570', valuation: '#c98500',
+                momentum: '#7a88f0', management: '#616a7d'
+            };
+
+            // 摘要列
+            let dimHtml = '';
+            for (const k of dimOrder) {
+                const d = dims[k];
+                if (!d) continue;
+                const sc = d.score || 0;
+                const col = sc >= 70 ? '#159570' : sc >= 45 ? '#c98500' : '#cc2e4a';
+                dimHtml += `
+                    <div style="flex:1;min-width:110px;background:var(--soft-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center;">
+                        <div style="font-size:.7rem;color:var(--muted);margin-bottom:4px;">${d.label}</div>
+                        <div style="font-size:1.3rem;font-weight:800;color:${col};">${sc}</div>
+                        <div style="font-size:.65rem;color:var(--muted);margin-top:2px;line-height:1.3;max-height:2.6em;overflow:hidden;">${d.detail || ''}</div>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <span style="font-size:1.2em;">⭐</span>
+                    <span style="font-weight:700;color:var(--fg);">KPI Scorecard</span>
+                    <div style="margin-left:auto;display:flex;align-items:baseline;gap:6px;">
+                        <span style="font-size:2rem;font-weight:900;color:${totalColor};">${total}</span>
+                        <span style="font-size:.85rem;color:${totalColor};font-weight:600;">/100 ${totalLabel}</span>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+                    ${dimHtml}
+                </div>
+                <div style="display:flex;justify-content:center;">
+                    <div style="width:280px;height:280px;"><canvas id="radar-chart"></canvas></div>
+                </div>
+            `;
+            container.appendChild(card);
+
+            // ── Radar Chart ──
+            const radarCtx = document.getElementById('radar-chart');
+            if (!radarCtx) return;
+
+            const labels = dimOrder.map(k => dims[k] ? dims[k].label : k);
+            const scores = dimOrder.map(k => dims[k] ? dims[k].score : 0);
+            const bgColors = dimOrder.map(k => dimColors[k] || '#999');
+
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '評分',
+                        data: scores,
+                        fill: true,
+                        backgroundColor: 'rgba(47,93,226,0.15)',
+                        borderColor: 'rgba(47,93,226,0.8)',
+                        borderWidth: 2,
+                        pointBackgroundColor: bgColors,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: {
+                            color: function(ctx) { return bgColors[ctx.dataIndex]; },
+                            font: { size: 11, weight: 'bold' },
+                            anchor: 'end', align: 'end', offset: 4,
+                            formatter: function(v) { return v; }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            min: 0, max: 100,
+                            ticks: { stepSize: 25, display: false },
+                            grid: { color: 'rgba(224,229,242,0.4)' },
+                            angleLines: { color: 'rgba(224,229,242,0.4)' },
+                            pointLabels: {
+                                color: 'var(--fg)',
+                                font: { size: 12, weight: '600' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function buildInstitutionalCard(container) {
+            const hasInst = INSTITUTIONAL && INSTITUTIONAL.dates && INSTITUTIONAL.dates.length > 0;
+            const hasFH = FOREIGN_HOLDING && FOREIGN_HOLDING.current_pct != null;
+            if (!hasInst && !hasFH) return;
+
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.style.cssText = 'margin-bottom:20px;';
+
+            // ── 格式化股數為「張」（千股） ──
+            const toBoard = v => Math.round(v / 1000);
+            const fmtBoard = v => {
+                const lots = toBoard(v);
+                if (Math.abs(lots) >= 10000) return (lots / 10000).toFixed(1) + '萬';
+                return lots.toLocaleString();
+            };
+            const fmtSign = v => {
+                const s = fmtBoard(v);
+                return v > 0 ? '+' + s : s;
+            };
+            const signColor = v => v > 0 ? '#159570' : v < 0 ? '#cc2e4a' : 'var(--muted)';
+
+            // ── 外資持股比例 badge ──
+            let foreignBadge = '';
+            if (hasFH) {
+                const pct = FOREIGN_HOLDING.current_pct;
+                const chg = FOREIGN_HOLDING.change_4w || 0;
+                const trend = FOREIGN_HOLDING.trend || '持平';
+                const trendIcon = trend === '上升' ? '📈' : trend === '下降' ? '📉' : '➡️';
+                const trendColor = trend === '上升' ? '#159570' : trend === '下降' ? '#cc2e4a' : 'var(--muted)';
+                foreignBadge = `
+                    <div style="background:var(--soft-card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                        <div style="display:flex;align-items:baseline;gap:6px;">
+                            <span style="font-size:.75rem;color:var(--muted);">🌐 外資持股</span>
+                            <span style="font-size:1.6rem;font-weight:800;color:var(--accent);">${pct.toFixed(1)}%</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:4px;font-size:.78rem;">
+                            <span>${trendIcon}</span>
+                            <span style="color:${trendColor};font-weight:600;">4 週 ${chg > 0 ? '+' : ''}${chg.toFixed(2)} ppt</span>
+                            <span style="color:var(--muted);">（${trend}）</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const sm = (INSTITUTIONAL || {}).summary || {};
+
+            // ── 摘要條 ──
+            const summaryRows = [
+                { label: '外資', k: 'foreign', icon: '🌐' },
+                { label: '投信', k: 'trust',   icon: '🏢' },
+                { label: '自營', k: 'dealer',  icon: '🏦' },
+            ];
+
+            let summaryHtml = `
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+                    <span style="font-size:1.2em;">🏛️</span>
+                    <span style="font-weight:700;color:var(--fg);">法人籌碼動態</span>
+                    <span style="font-size:.72rem;color:var(--muted);margin-left:auto;">TWSE · 單位：張</span>
+                </div>
+                ${foreignBadge}
+            `;
+            if (!hasInst) {
+                card.innerHTML = summaryHtml;
+                container.appendChild(card);
+                return;
+            }
+            summaryHtml += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">';
+            for (const r of summaryRows) {
+                const v5 = sm[r.k + '_5d'] || 0, v10 = sm[r.k + '_10d'] || 0, v20 = sm[r.k + '_20d'] || 0;
+                summaryHtml += `
+                    <div style="flex:1;min-width:150px;background:var(--soft-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+                        <div style="font-size:.72rem;color:var(--muted);margin-bottom:6px;">${r.icon} ${r.label}</div>
+                        <div style="display:flex;gap:12px;font-size:.78rem;">
+                            <div><span style="color:var(--muted);">5D</span> <b style="color:${signColor(v5)};">${fmtSign(v5)}</b></div>
+                            <div><span style="color:var(--muted);">10D</span> <b style="color:${signColor(v10)};">${fmtSign(v10)}</b></div>
+                            <div><span style="color:var(--muted);">20D</span> <b style="color:${signColor(v20)};">${fmtSign(v20)}</b></div>
+                        </div>
+                    </div>
+                `;
+            }
+            summaryHtml += '</div>';
+
+            card.innerHTML = summaryHtml + '<div style="position:relative;height:280px;"><canvas id="inst-chart"></canvas></div>';
+            container.appendChild(card);
+
+            // ── Chart.js 分組長條圖 ──
+            const ctx = document.getElementById('inst-chart');
+            if (!ctx) return;
+
+            const foreignLots = INSTITUTIONAL.foreign.map(toBoard);
+            const trustLots   = INSTITUTIONAL.trust.map(toBoard);
+            const dealerLots  = INSTITUTIONAL.dealer.map(toBoard);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: INSTITUTIONAL.dates,
+                    datasets: [
+                        {
+                            label: '外資',
+                            data: foreignLots,
+                            backgroundColor: foreignLots.map(v => v >= 0 ? 'rgba(47,93,226,0.75)' : 'rgba(47,93,226,0.35)'),
+                            borderColor: 'rgba(47,93,226,1)',
+                            borderWidth: 1,
+                            borderRadius: 3,
+                        },
+                        {
+                            label: '投信',
+                            data: trustLots,
+                            backgroundColor: trustLots.map(v => v >= 0 ? 'rgba(21,149,112,0.75)' : 'rgba(21,149,112,0.35)'),
+                            borderColor: 'rgba(21,149,112,1)',
+                            borderWidth: 1,
+                            borderRadius: 3,
+                        },
+                        {
+                            label: '自營',
+                            data: dealerLots,
+                            backgroundColor: dealerLots.map(v => v >= 0 ? 'rgba(201,133,0,0.75)' : 'rgba(201,133,0,0.35)'),
+                            borderColor: 'rgba(201,133,0,1)',
+                            borderWidth: 1,
+                            borderRadius: 3,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: 'var(--fg)', font: { size: 11 }, usePointStyle: true, pointStyle: 'rectRounded' }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    const v = ctx.raw;
+                                    const s = Math.abs(v) >= 10000 ? (v/10000).toFixed(1) + '萬張' : v.toLocaleString() + '張';
+                                    return ctx.dataset.label + '：' + (v > 0 ? '+' : '') + s;
+                                }
+                            }
+                        },
+                        datalabels: { display: false }  // 資料點太密，不顯示標籤
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(224,229,242,0.3)' },
+                            ticks: { color: 'var(--muted)', font: { size: 10 }, maxRotation: 45 }
+                        },
+                        y: {
+                            grid: { color: 'rgba(224,229,242,0.3)' },
+                            ticks: {
+                                color: 'var(--muted)',
+                                font: { size: 10 },
+                                callback: function(v) {
+                                    if (Math.abs(v) >= 10000) return (v / 10000).toFixed(0) + '萬';
+                                    return v.toLocaleString();
+                                }
+                            },
+                            title: { display: true, text: '張', color: 'var(--muted)', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function buildTdccCard(container) {
+            if (!TDCC || !TDCC.groups) return;
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<div class="card-title">📊 股權分散表（TDCC 集保）</div>`;
+
+            const groups = TDCC.groups;
+            const concentration = TDCC.concentration || '—';
+            const totalHolders = TDCC.total_holders || 0;
+
+            // 集中度標籤顏色
+            const concColor = concentration === '集中' ? '#22c55e' :
+                              concentration === '分散' ? '#ef4444' : '#f59e0b';
+
+            // 分組摘要卡
+            const summary = document.createElement('div');
+            summary.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:center';
+
+            // 集中度徽章
+            summary.innerHTML = `
+                <div style="background:${concColor}22;border:1px solid ${concColor};border-radius:8px;padding:8px 16px;text-align:center">
+                    <div style="font-size:0.75rem;color:var(--muted)">籌碼集中度</div>
+                    <div style="font-size:1.3rem;font-weight:700;color:${concColor}">${concentration}</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">總戶數 ${totalHolders.toLocaleString()}</div>
+                </div>
+            `;
+
+            // 四個分組小卡
+            const groupOrder = ['散戶(≤10張)', '中實戶(10-100張)', '大戶(100-1000張)', '千張大戶(>1000張)'];
+            const groupIcons = ['👤', '👥', '🏢', '🏦'];
+            const groupColors = ['#ef4444', '#f59e0b', '#3b82f6', '#22c55e'];
+
+            groupOrder.forEach((name, i) => {
+                const g = groups[name];
+                if (!g) return;
+                const div = document.createElement('div');
+                div.style.cssText = `background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:8px 12px;min-width:110px;text-align:center;border-top:3px solid ${groupColors[i]}`;
+                div.innerHTML = `
+                    <div style="font-size:0.7rem;color:var(--muted)">${groupIcons[i]} ${name.split('(')[0]}</div>
+                    <div style="font-size:1.2rem;font-weight:700;color:${groupColors[i]}">${g.pct.toFixed(1)}%</div>
+                    <div style="font-size:0.65rem;color:var(--muted)">${g.holders.toLocaleString()} 戶</div>
+                `;
+                summary.appendChild(div);
+            });
+            card.appendChild(summary);
+
+            // 水平堆疊長條圖（純 HTML/CSS，不需 Chart.js）
+            const barContainer = document.createElement('div');
+            barContainer.style.cssText = 'margin-top:8px';
+
+            const barRow = document.createElement('div');
+            barRow.style.cssText = 'display:flex;height:28px;border-radius:6px;overflow:hidden;background:#1e293b';
+
+            groupOrder.forEach((name, i) => {
+                const g = groups[name];
+                if (!g || g.pct <= 0) return;
+                const seg = document.createElement('div');
+                seg.style.cssText = `width:${Math.max(g.pct, 0.5)}%;background:${groupColors[i]};display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:600;color:#fff;transition:width 0.5s`;
+                seg.title = `${name}: ${g.pct.toFixed(1)}%`;
+                if (g.pct >= 8) seg.textContent = `${g.pct.toFixed(0)}%`;
+                barRow.appendChild(seg);
+            });
+            barContainer.appendChild(barRow);
+
+            // 圖例
+            const legend = document.createElement('div');
+            legend.style.cssText = 'display:flex;gap:12px;margin-top:6px;flex-wrap:wrap';
+            groupOrder.forEach((name, i) => {
+                legend.innerHTML += `<span style="font-size:0.7rem;color:var(--muted)"><span style="display:inline-block;width:10px;height:10px;background:${groupColors[i]};border-radius:2px;margin-right:3px"></span>${name}</span>`;
+            });
+            barContainer.appendChild(legend);
+            card.appendChild(barContainer);
+
+            // 詳細級距表（可折疊）
+            if (TDCC.levels && TDCC.levels.length > 0) {
+                const details = document.createElement('details');
+                details.style.cssText = 'margin-top:12px';
+                details.innerHTML = `<summary style="cursor:pointer;color:var(--accent);font-size:0.8rem;margin-bottom:8px">📋 完整 15 級持股分布</summary>`;
+
+                const table = document.createElement('table');
+                table.style.cssText = 'width:100%;border-collapse:collapse;font-size:0.75rem';
+                table.innerHTML = `<thead><tr style="border-bottom:1px solid var(--card-border)">
+                    <th style="text-align:left;padding:4px 8px;color:var(--muted)">級距</th>
+                    <th style="text-align:right;padding:4px 8px;color:var(--muted)">戶數</th>
+                    <th style="text-align:right;padding:4px 8px;color:var(--muted)">股數</th>
+                    <th style="text-align:right;padding:4px 8px;color:var(--muted)">佔比</th>
+                </tr></thead>`;
+
+                const tbody = document.createElement('tbody');
+                TDCC.levels.forEach(lv => {
+                    const tr = document.createElement('tr');
+                    tr.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+                    tr.innerHTML = `
+                        <td style="padding:3px 8px">${lv.label}</td>
+                        <td style="text-align:right;padding:3px 8px">${lv.holders.toLocaleString()}</td>
+                        <td style="text-align:right;padding:3px 8px">${lv.shares.toLocaleString()}</td>
+                        <td style="text-align:right;padding:3px 8px;font-weight:600">${lv.pct.toFixed(2)}%</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                table.appendChild(tbody);
+                details.appendChild(table);
+                card.appendChild(details);
+            }
+
+            container.appendChild(card);
+        }
+
+        function buildMomentumCard(container) {
+            if (!MOMENTUM || !MOMENTUM.close) return;
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<div class="card-title">📈 技術動能（參考脈絡，非交易訊號）</div>`;
+
+            const grid = document.createElement('div');
+            grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px';
+
+            // 收盤價
+            const closeDiv = document.createElement('div');
+            closeDiv.style.cssText = 'background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:10px;text-align:center';
+            closeDiv.innerHTML = `
+                <div style="font-size:0.7rem;color:var(--muted)">收盤價</div>
+                <div style="font-size:1.4rem;font-weight:700;color:var(--accent)">${MOMENTUM.close.toLocaleString()}</div>
+            `;
+            grid.appendChild(closeDiv);
+
+            // 20MA
+            if (MOMENTUM.ma20) {
+                const vs = MOMENTUM.vs_ma20_pct || 0;
+                const color = vs >= 0 ? '#22c55e' : '#ef4444';
+                const div = document.createElement('div');
+                div.style.cssText = 'background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:10px;text-align:center';
+                div.innerHTML = `
+                    <div style="font-size:0.7rem;color:var(--muted)">vs 20MA</div>
+                    <div style="font-size:1.1rem;font-weight:700;color:${color}">${vs >= 0 ? '+' : ''}${vs.toFixed(1)}%</div>
+                    <div style="font-size:0.65rem;color:var(--muted)">${MOMENTUM.ma20.toLocaleString()}</div>
+                `;
+                grid.appendChild(div);
+            }
+
+            // 60MA
+            if (MOMENTUM.ma60) {
+                const vs = MOMENTUM.vs_ma60_pct || 0;
+                const color = vs >= 0 ? '#22c55e' : '#ef4444';
+                const div = document.createElement('div');
+                div.style.cssText = 'background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:10px;text-align:center';
+                div.innerHTML = `
+                    <div style="font-size:0.7rem;color:var(--muted)">vs 60MA</div>
+                    <div style="font-size:1.1rem;font-weight:700;color:${color}">${vs >= 0 ? '+' : ''}${vs.toFixed(1)}%</div>
+                    <div style="font-size:0.65rem;color:var(--muted)">${MOMENTUM.ma60.toLocaleString()}</div>
+                `;
+                grid.appendChild(div);
+            }
+
+            // RSI
+            if (MOMENTUM.rsi14 != null) {
+                const rsi = MOMENTUM.rsi14;
+                const color = rsi > 70 ? '#ef4444' : (rsi < 30 ? '#22c55e' : '#f59e0b');
+                const label = rsi > 70 ? '過熱' : (rsi < 30 ? '超賣' : '中性');
+                const div = document.createElement('div');
+                div.style.cssText = 'background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:10px;text-align:center';
+                div.innerHTML = `
+                    <div style="font-size:0.7rem;color:var(--muted)">RSI(14)</div>
+                    <div style="font-size:1.1rem;font-weight:700;color:${color}">${rsi.toFixed(0)}</div>
+                    <div style="font-size:0.65rem;color:${color}">${label}</div>
+                `;
+                grid.appendChild(div);
+            }
+
+            // 52 週位置
+            if (MOMENTUM.range_52w_pct != null) {
+                const pct = MOMENTUM.range_52w_pct;
+                const high = MOMENTUM.high_52w;
+                const low = MOMENTUM.low_52w;
+                const color = pct >= 80 ? '#22c55e' : (pct <= 20 ? '#ef4444' : '#3b82f6');
+                const div = document.createElement('div');
+                div.style.cssText = 'background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:10px;text-align:center';
+                div.innerHTML = `
+                    <div style="font-size:0.7rem;color:var(--muted)">52週位置</div>
+                    <div style="font-size:1.1rem;font-weight:700;color:${color}">${pct}%</div>
+                    <div style="font-size:0.6rem;color:var(--muted)">${low.toLocaleString()} — ${high.toLocaleString()}</div>
+                `;
+                grid.appendChild(div);
+            }
+
+            card.appendChild(grid);
+
+            // 52 週範圍視覺化長條
+            if (MOMENTUM.range_52w_pct != null && MOMENTUM.high_52w && MOMENTUM.low_52w) {
+                const barWrap = document.createElement('div');
+                barWrap.style.cssText = 'margin:4px 0 8px';
+
+                const pct = MOMENTUM.range_52w_pct;
+                barWrap.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;font-size:0.65rem;color:var(--muted);margin-bottom:2px">
+                        <span>52W Low ${MOMENTUM.low_52w.toLocaleString()}</span>
+                        <span>52W High ${MOMENTUM.high_52w.toLocaleString()}</span>
+                    </div>
+                    <div style="position:relative;height:8px;background:#1e293b;border-radius:4px;overflow:visible">
+                        <div style="position:absolute;left:0;top:0;height:100%;width:${pct}%;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);border-radius:4px;transition:width 0.5s"></div>
+                        <div style="position:absolute;top:-3px;left:${pct}%;transform:translateX(-50%);width:14px;height:14px;background:var(--accent);border-radius:50%;border:2px solid #fff"></div>
+                    </div>
+                `;
+                card.appendChild(barWrap);
+            }
+
+            // 訊號標籤
+            if (MOMENTUM.signals && MOMENTUM.signals.length > 0) {
+                const sigDiv = document.createElement('div');
+                sigDiv.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px';
+                MOMENTUM.signals.forEach(sig => {
+                    const isPositive = sig.includes('偏多') || sig.includes('強勢');
+                    const isNegative = sig.includes('偏空') || sig.includes('過熱') || sig.includes('超賣');
+                    const bgColor = isPositive ? '#22c55e22' : (isNegative ? '#ef444422' : '#f59e0b22');
+                    const fgColor = isPositive ? '#22c55e' : (isNegative ? '#ef4444' : '#f59e0b');
+                    const span = document.createElement('span');
+                    span.style.cssText = `background:${bgColor};color:${fgColor};border:1px solid ${fgColor}44;border-radius:12px;padding:3px 10px;font-size:0.72rem;font-weight:500`;
+                    span.textContent = sig;
+                    sigDiv.appendChild(span);
+                });
+                card.appendChild(sigDiv);
+            }
+
+            // 免責聲明
+            const disclaimer = document.createElement('div');
+            disclaimer.style.cssText = 'margin-top:10px;padding:6px 10px;background:#f59e0b11;border:1px solid #f59e0b33;border-radius:6px;font-size:0.65rem;color:#f59e0b99';
+            disclaimer.textContent = '⚠ 以上技術指標為報告產製時之快照，非即時資料（季度報告閱讀時可能已過數月）。僅供基本面參考脈絡，不構成交易建議。投資決策應綜合考量基本面、產業趨勢及個人風險承受度。';
+            card.appendChild(disclaimer);
+
+            container.appendChild(card);
+        }
+
+        // ── Executive Summary Band ──────────────────────────────────────────────
+        function buildExecSummary(container) {
+            const fin = FINANCIALS || {};
+            const lastIdx = fin.labels ? fin.labels.length - 1 : -1;
+            const latestPeriod = lastIdx >= 0 ? fin.labels[lastIdx] : '';
+            const latestRev = lastIdx >= 0 && fin.revenue ? fin.revenue[lastIdx] : null;
+            const latestGM  = lastIdx >= 0 && fin.gross_margin ? fin.gross_margin[lastIdx] : null;
+            const latestEPS = lastIdx >= 0 && fin.eps ? fin.eps[lastIdx] : null;
+            const prevGM    = lastIdx >= 1 && fin.gross_margin ? fin.gross_margin[lastIdx - 1] : null;
+            const prevEPS   = lastIdx >= 1 && fin.eps ? fin.eps[lastIdx - 1] : null;
+            const gmDelta   = latestGM != null && prevGM != null ? (latestGM - prevGM).toFixed(1) : null;
+            const epsDelta  = latestEPS != null && prevEPS != null ? ((latestEPS - prevEPS) / prevEPS * 100).toFixed(1) : null;
+
+            const es = EARNINGS_SURPRISE || {};
+            const esBadge   = es.badge || '';
+            const esVerdict = es.verdict || '';
+
+            const sc   = SCORECARD || {};
+            const dims = sc.dimensions || {};
+            const earningsScore = dims.earnings ? dims.earnings.score : null;
+            const flowScore     = dims.flow ? dims.flow.score : null;
+            const valScore      = dims.valuation ? dims.valuation.score : null;
+            const valDetail     = dims.valuation ? (dims.valuation.detail || '') : '';
+
+            let allBullets = [];
+            (ITEMS || []).forEach(item => allBullets.push(...(item.bullets || [])));
+            const cats = classify(allBullets);
+            const catalystBullets = (cats.catalyst && cats.catalyst.items.slice(0, 3)) || [];
+            const riskBullets     = (cats.risk && cats.risk.items.slice(0, 3)) || [];
+
+            const band = document.createElement('div');
+            band.className = 'exec-summary';
+
+            // ── Column 1: 本季亮點 ──
+            let c1 = `<div class="exec-col-title">✦ 本季亮點</div>`;
+            if (latestPeriod && latestRev != null)
+                c1 += `<div class="exec-row"><span class="exec-metric">營收</span><span class="exec-val">${latestPeriod} · ${latestRev.toFixed(1)} 十億</span></div>`;
+            if (latestGM != null) {
+                const gmDir = gmDelta != null ? (parseFloat(gmDelta) >= 0 ? '▲' : '▼') : '';
+                const gmCls = gmDelta != null ? (parseFloat(gmDelta) >= 0 ? 'up' : 'down') : '';
+                const gmSuf = gmDelta != null ? ` ${gmDir}${Math.abs(gmDelta)}ppt` : '';
+                c1 += `<div class="exec-row"><span class="exec-metric">毛利率</span><span class="exec-val ${gmCls}">${latestGM.toFixed(1)}%${gmSuf}</span></div>`;
+            }
+            if (latestEPS != null) {
+                const epsDir = epsDelta != null ? (parseFloat(epsDelta) >= 0 ? '▲' : '▼') : '';
+                const epsCls = epsDelta != null ? (parseFloat(epsDelta) >= 0 ? 'up' : 'down') : '';
+                const epsSuf = epsDelta != null ? ` ${epsDir}${Math.abs(epsDelta)}%` : '';
+                c1 += `<div class="exec-row"><span class="exec-metric">EPS</span><span class="exec-val ${epsCls}">${latestEPS.toFixed(2)} 元${epsSuf}</span></div>`;
+            }
+            if (esBadge) {
+                const esCls = esVerdict === 'beat' ? 'up' : esVerdict === 'miss' ? 'down' : 'neutral';
+                c1 += `<div class="exec-row"><span class="exec-metric">法說</span><span class="exec-val ${esCls}">${esBadge}</span></div>`;
+            }
+            if (earningsScore != null) {
+                const esCls2 = earningsScore >= 70 ? 'up' : earningsScore >= 40 ? 'neutral' : 'down';
+                const earLabel = dims.earnings ? dims.earnings.label : '';
+                c1 += `<div class="exec-row"><span class="exec-metric">盈餘品質</span><span class="exec-val ${esCls2}">${earningsScore}/100 · ${earLabel}</span></div>`;
+            }
+
+            // ── Column 2: 核心風險 ──
+            let c2 = `<div class="exec-col-title">⚠ 核心風險</div>`;
+            if (valScore != null) {
+                const vCls   = valScore < 30 ? 'neutral' : valScore >= 60 ? 'up' : 'neutral';
+                const vLabel = valScore < 30 ? '高估壓力' : valScore >= 60 ? '估值偏低' : '估值中性';
+                c2 += `<div class="exec-row"><span class="exec-metric">估值水位</span><span class="exec-val ${vCls}">${valScore}/100 · ${vLabel}</span></div>`;
+                if (valDetail) c2 += `<div class="exec-row"><span style="font-size:11px;color:var(--muted)">${valDetail}</span></div>`;
+            }
+            if (flowScore != null) {
+                const fCls   = flowScore >= 60 ? 'up' : flowScore < 30 ? 'down' : 'neutral';
+                const fLabel = flowScore >= 60 ? '法人偏多' : flowScore < 30 ? '法人偏空' : '法人中性';
+                c2 += `<div class="exec-row"><span class="exec-metric">法人動向</span><span class="exec-val ${fCls}">${flowScore}/100 · ${fLabel}</span></div>`;
+            }
+            riskBullets.forEach(b => {
+                const short = b.replace(/【[^】]*】/g, '').trim();
+                const disp = short.length > 70 ? short.substring(0, 70) + '…' : short;
+                c2 += `<div class="exec-row"><span class="exec-val" style="font-size:12px">• ${disp}</span></div>`;
+            });
+            if (!riskBullets.length && !valDetail)
+                c2 += `<div class="exec-row" style="font-size:12px;color:var(--muted)">（法說摘要未揭露主要風險）</div>`;
+
+            // ── Column 3: 下季觀察點 ──
+            let c3 = `<div class="exec-col-title">◎ 下季觀察點</div>`;
+            catalystBullets.forEach(b => {
+                const short = b.replace(/【[^】]*】/g, '').trim();
+                const disp = short.length > 70 ? short.substring(0, 70) + '…' : short;
+                c3 += `<div class="exec-row"><span class="exec-val" style="font-size:12px">• ${disp}</span></div>`;
+            });
+            if (!catalystBullets.length)
+                c3 += `<div class="exec-row" style="font-size:12px;color:var(--muted)">（法說摘要未揭露催化劑時程）</div>`;
+
+            band.innerHTML = `
+                <div class="exec-col highlight">${c1}</div>
+                <div class="exec-col risk">${c2}</div>
+                <div class="exec-col watch">${c3}</div>
+            `;
+            container.appendChild(band);
+        }
+
+        function buildEarningsSurpriseCard(container) {
+            if (!EARNINGS_SURPRISE || EARNINGS_SURPRISE.verdict === 'insufficient' || !EARNINGS_SURPRISE.badge) return;
+
+            const es = EARNINGS_SURPRISE;
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            // 主判定顏色
+            const verdictColor = es.verdict === 'beat' ? '#22c55e' :
+                                 es.verdict === 'miss' ? '#ef4444' : '#f59e0b';
+            const verdictIcon = es.verdict === 'beat' ? '✅' :
+                                es.verdict === 'miss' ? '⚠️' : '✔️';
+            const verdictLabel = es.verdict === 'beat' ? '超越預期' :
+                                 es.verdict === 'miss' ? '低於預期' : '符合預期';
+
+            card.innerHTML = `<div class="card-title">🎯 盈餘驚喜分析</div>`;
+
+            // 主要 badge
+            const badgeDiv = document.createElement('div');
+            badgeDiv.style.cssText = `display:flex;align-items:center;gap:16px;margin-bottom:14px;padding:12px 16px;background:${verdictColor}15;border:1px solid ${verdictColor}44;border-radius:10px`;
+            badgeDiv.innerHTML = `
+                <div style="font-size:2rem">${verdictIcon}</div>
+                <div>
+                    <div style="font-size:1.3rem;font-weight:700;color:${verdictColor}">${es.badge}</div>
+                    <div style="font-size:0.8rem;color:var(--muted)">${verdictLabel}（最新季 vs 前季）</div>
+                </div>
+            `;
+            card.appendChild(badgeDiv);
+
+            // 各指標明細
+            if (es.details && es.details.length > 0) {
+                const grid = document.createElement('div');
+                grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px';
+
+                es.details.forEach(d => {
+                    const dColor = d.verdict === 'beat' ? '#22c55e' :
+                                   d.verdict === 'miss' ? '#ef4444' : '#f59e0b';
+                    const unit = d.unit || '%';
+                    const chgLabel = d.chg_pct >= 0 ? `+${d.chg_pct}` : d.chg_pct;
+                    const dIcon = d.verdict === 'beat' ? '▲' : (d.verdict === 'miss' ? '▼' : '■');
+
+                    const div = document.createElement('div');
+                    div.style.cssText = `background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:10px;text-align:center;border-left:3px solid ${dColor}`;
+                    div.innerHTML = `
+                        <div style="font-size:0.72rem;color:var(--muted)">${d.metric}</div>
+                        <div style="font-size:0.85rem;margin:4px 0">
+                            <span style="color:var(--muted)">${d.prev}</span>
+                            <span style="color:var(--muted)"> → </span>
+                            <span style="font-weight:700;color:${dColor}">${d.curr}</span>
+                        </div>
+                        <div style="font-size:0.8rem;font-weight:600;color:${dColor}">${dIcon} ${chgLabel}${unit}</div>
+                    `;
+                    grid.appendChild(div);
+                });
+                card.appendChild(grid);
+            }
+
+            // 連續紀錄
+            if (es.streak && Math.abs(es.streak) >= 2) {
+                const streakDiv = document.createElement('div');
+                const sColor = es.streak > 0 ? '#22c55e' : '#ef4444';
+                const sLabel = es.streak > 0 ? `🔥 連續 ${es.streak} 季 Beat` : `❄️ 連續 ${Math.abs(es.streak)} 季 Miss`;
+                streakDiv.style.cssText = `margin-top:10px;padding:6px 12px;background:${sColor}11;border:1px solid ${sColor}33;border-radius:6px;font-size:0.75rem;color:${sColor};font-weight:600`;
+                streakDiv.textContent = sLabel;
+                card.appendChild(streakDiv);
+            }
+
+            container.appendChild(card);
+        }
+
+        function render() {
+            const container = document.getElementById('items-container');
+
+            // 執行摘要帶（頂部三欄：本季亮點 | 核心風險 | 下季觀察點）
+            buildExecSummary(container);
+            // KPI 綜合評分卡（雷達圖）
+            buildScorecardCard(container);
+            // 盈餘驚喜徽章
+            buildEarningsSurpriseCard(container);
+            // 估值概覽（TWSE P/E, P/B, 殖利率）
+            buildValuationCard(container);
+            // 專家級競品研究
+            buildPeerResearchCard(container);
+            // 先渲染獨立 MOPS 財報卡片（優先）
+            buildMopsCard(container);
+            // 月營收走勢（FinMind）
+            buildMonthlyRevenueCard(container);
+            // 三大法人買賣超（TWSE T86）
+            buildInstitutionalCard(container);
+            // TDCC 股權分散表
+            buildTdccCard(container);
+            // 技術動能指標
+            buildMomentumCard(container);
+            // 業務結構卡片（AI 從法說/財報提取）
+            buildProfileCard(container);
+
+            if (!ITEMS || ITEMS.length === 0) {
+                container.innerHTML += '<div class="no-data">⚠ 本期無法說資料</div>';
+                return;
+            }
+
+            // MOPS 財報已在頂部顯示，ITEMS 的 finance 分類區塊只顯示 AI 提取的圖表（若無 MOPS）
+            const hasMopsData = !!(FINANCIALS && FINANCIALS.labels && FINANCIALS.labels.length > 0);
+
+            // ── Merge & deduplicate bullets across all items ──────────────────────
+            function bulletFingerprint(s) {
+                return s.replace(/<[^>]*>/g, '').toLowerCase()
+                        .replace(/[\s，。、：『』「」【】]/g, '').substring(0, 40);
+            }
+
+            // First pass: classify all items to get cat schema, merge bullets
+            const mergedCats = {}; // key → {icon, label, items[]}
+            const seenFp = {};     // key → Set
+            let anyBullets = false;
+            // Find first-available AI chart data (for finance section fallback)
+            let firstChartData = null;
+
+            ITEMS.forEach(item => {
+                const bullets = item.bullets || [];
+                if (!hasMopsData && !firstChartData && item.chart && item.chart.labels)
+                    firstChartData = item.chart;
+                const cats = classify(bullets);
+                for (const [key, cat] of Object.entries(cats)) {
+                    if (!mergedCats[key]) {
+                        mergedCats[key] = { icon: cat.icon, label: cat.label, items: [] };
+                        seenFp[key] = new Set();
+                    }
+                    for (const b of cat.items) {
+                        const fp = bulletFingerprint(b);
+                        if (!seenFp[key].has(fp)) {
+                            seenFp[key].add(fp);
+                            mergedCats[key].items.push(b);
+                            anyBullets = true;
+                        }
+                    }
+                }
+            });
+
+            const catMap = { data: 'cat-data', product: 'cat-product', peer: 'cat-peer', analysis: 'cat-analysis', risk: 'cat-risk', catalyst: 'cat-catalyst', moat: 'cat-moat', product_tech: 'cat-product-tech', industry: 'cat-industry', competitor: 'cat-competitor', growth_out: 'cat-growth-out', risk_strat: 'cat-risk-strat' };
+            const deepKeys = new Set(['moat', 'product_tech', 'industry', 'competitor', 'growth_out', 'risk_strat']);
+
+            if (anyBullets) {
+                // Combined source header listing all items (exclude deep analysis synthetic item)
+                const headerCard = document.createElement('div');
+                headerCard.className = 'item-card';
+                headerCard.style.marginBottom = '24px';
+                let metaHtml = '<div class="item-meta" style="flex-wrap:wrap;gap:8px;">';
+                ITEMS.forEach(item => {
+                    if (item.is_deep_analysis) return;
+                    const scoreVal = item.score != null ? Math.round(item.score * 100) + '%' : '—';
+                    metaHtml += `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;background:rgba(255,255,255,.04);border-radius:6px;">
+                        <span class="source-tag">${item.source_name || '來源'}</span>
+                        <span class="date-tag">${item.date || ''}</span>
+                        <span class="score-wrap"><span class="score-label">相關度</span><span class="score-val">${scoreVal}</span></span>
+                    </span>`;
+                });
+                metaHtml += '</div>';
+                headerCard.innerHTML = metaHtml;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'item-block';
+                wrapper.style.cssText = 'margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 32px;';
+                wrapper.appendChild(headerCard);
+
+                // Phase 1: standard sections (exclude deep analysis categories)
+                // 當 MOPS 財報已存在時，財務數據 bullets 不重複顯示（改為折疊小字提示）
+                for (const [key, cat] of Object.entries(mergedCats)) {
+                    if (deepKeys.has(key)) continue;
+                    if (!cat.items.length) continue;
+                    // 有 MOPS 時，財務類別改為折疊顯示（避免與上方 MOPS 卡片重複）
+                    if (key === 'data' && hasMopsData) {
+                        const details = document.createElement('details');
+                        details.style.cssText = 'margin-bottom:20px;background:var(--soft-card);border:1px solid var(--border);border-radius:14px;overflow:hidden';
+                        const summary = document.createElement('summary');
+                        summary.style.cssText = 'cursor:pointer;padding:14px 20px;font-size:12px;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px;user-select:none';
+                        summary.innerHTML = `<span>${cat.icon}</span> AI 財務分析補充 <span style="font-size:10px;opacity:.6;margin-left:auto">▼ 展開</span>`;
+                        summary.addEventListener('click', () => {
+                            const s = summary.querySelector('span:last-child');
+                            if (s) setTimeout(() => { s.textContent = details.open ? '▲ 收起' : '▼ 展開'; }, 0);
+                        });
+                        details.appendChild(summary);
+                        const inner = document.createElement('div');
+                        inner.style.cssText = 'padding:0 20px 16px';
+                        inner.innerHTML = `<ul class="bullets" style="margin-top:4px">${cat.items.map(b => `<li>${b}</li>`).join('')}</ul>`;
+                        details.appendChild(inner);
+                        wrapper.appendChild(details);
+                        continue;
+                    }
+                    const sec = document.createElement('div');
+                    sec.className = `cat-section ${catMap[key] || ''}`;
+                    sec.innerHTML = `
+                        <div class="cat-label"><span class="icon">${cat.icon}</span> ${cat.label}</div>
+                        <ul class="bullets">
+                            ${cat.items.map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                    `;
+                    // Finance chart: only show when no MOPS data (legacy fallback)
+                    if (key === 'data' && firstChartData && !hasMopsData) {
+                        const wrap = document.createElement('div');
+                        wrap.className = 'chart-wrap';
+                        const box = document.createElement('div');
+                        box.className = 'chart-canvas-box';
+                        const canvas = buildFinanceChart(firstChartData);
+                        if (canvas) {
+                            box.appendChild(canvas);
+                            wrap.appendChild(box);
+                            const tbl = buildFinanceTable(firstChartData);
+                            if (tbl) wrap.appendChild(tbl);
+                            sec.appendChild(wrap);
+                        }
+                    }
+                    wrapper.appendChild(sec);
+                }
+
+                // Phase 2: deep analysis / deep research sections (with separator)
+                // Deep Research 5 區塊（優先）; 退回 Deep Analysis 4 區塊
+                const deepResearchKeys = ['product_tech', 'industry', 'competitor', 'growth_out', 'risk_strat'];
+                const deepAnalysisKeys = ['moat', 'position', 'growth', 'strategy'];
+                const hasDeepResearch = deepResearchKeys.some(k => mergedCats[k] && mergedCats[k].items.length > 0);
+                const hasDeepAnalysis = deepAnalysisKeys.some(k => mergedCats[k] && mergedCats[k].items.length > 0);
+                const hasDeepContent = hasDeepResearch || hasDeepAnalysis;
+                const activeDeepKeys = hasDeepResearch ? deepResearchKeys : deepAnalysisKeys;
+
+                if (hasDeepContent) {
+                    const deepLabel = hasDeepResearch ? '🔬 AI 產業深度研究報告' : '🔬 AI 產業深度研究';
+                    const deepSubtitle = hasDeepResearch
+                        ? '多步驟 Deep Research：研究規劃 → 針對性搜尋 → 綜合分析，標註「（推估）」者為模型推測'
+                        : '以下分析基於上方事實摘要 + AI 產業知識推論，標註「（推估）」者為模型推測';
+                    const deepBadge = hasDeepResearch ? '🤖 Deep Research' : '🤖 Second-pass';
+
+                    // Accordion wrapper
+                    const deepDetails = document.createElement('details');
+                    deepDetails.open = false; // 預設折疊
+                    deepDetails.style.cssText = 'margin-top:24px';
+
+                    const deepSummary = document.createElement('summary');
+                    deepSummary.className = 'deep-analysis-separator';
+                    deepSummary.style.cssText = 'cursor:pointer;list-style:none;user-select:none';
+                    deepSummary.innerHTML = `
+                        <span class="da-title">${deepLabel}</span>
+                        <span class="da-subtitle">${deepSubtitle}</span>
+                        <span class="ai-badge">${deepBadge}</span>
+                        <span style="margin-left:auto;font-size:11px;color:var(--muted);flex-shrink:0" class="deep-toggle-hint">▼ 展開</span>
+                    `;
+                    deepSummary.addEventListener('click', () => {
+                        const hint = deepSummary.querySelector('.deep-toggle-hint');
+                        if (hint) setTimeout(() => { hint.textContent = deepDetails.open ? '▲ 收起' : '▼ 展開'; }, 0);
+                    });
+                    deepDetails.appendChild(deepSummary);
+
+                    const deepInner = document.createElement('div');
+                    for (const dKey of activeDeepKeys) {
+                        const cat = mergedCats[dKey];
+                        if (!cat || !cat.items.length) continue;
+                        const sec = document.createElement('div');
+                        sec.className = `cat-section ${catMap[dKey] || ''}`;
+                        sec.innerHTML = `
+                            <div class="cat-label"><span class="icon">${cat.icon}</span> ${cat.label}</div>
+                            <ul class="bullets">
+                                ${cat.items.map(b => `<li>${b}</li>`).join('')}
+                            </ul>
+                        `;
+                        deepInner.appendChild(sec);
+                    }
+                    deepDetails.appendChild(deepInner);
+                    wrapper.appendChild(deepDetails);
+                }
+
+                container.appendChild(wrapper);
+            } else {
+                // Flat fallback: just show raw bullets per item
+                ITEMS.forEach(item => {
+                    const bullets = item.bullets || [];
+                    if (!bullets.length) return;
+                    const scoreVal = item.score != null ? Math.round(item.score * 100) + '%' : '—';
+                    const card = document.createElement('div');
+                    card.className = 'item-card';
+                    card.innerHTML = `
+                        <div class="item-meta">
+                            <span class="source-tag">${item.source_name || '來源'}</span>
+                            <span class="date-tag">${item.date || ''}</span>
+                            <span class="score-wrap"><span class="score-label">相關度</span><span class="score-val">${scoreVal}</span></span>
+                        </div>
+                        <ul class="bullets cat-data">
+                            ${bullets.map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

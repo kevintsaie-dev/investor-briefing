@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Secrets / settings with keys
+settings.yaml   ← 含真實 API Key，不上傳；使用 settings.yaml.example
+
+# Generated output files
+法說重點_*.html
+stocks/
+cache/
+
+# Logs
+*.log
+*.log.*
+briefings.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test scratch files
+_*.py
+_*.txt
+_*.mjs
+fin_api_result.txt
+test_fin_api*.py
+test_fin_api*.txt

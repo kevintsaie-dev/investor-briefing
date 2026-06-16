@@ -1,0 +1,212 @@
+# 投資組合來源（優�?DB，找不到才用 Excel fallback�?
+portfolio_db: 'D:\code\gpt\portfolio daily report\data\market.db'
+portfolio_path: 'D:\code\gpt\portfolio daily report\投資組合清單.xlsx'
+
+portfolio_sheet: "工作�?"
+portfolio_code_col: "股票代碼"
+portfolio_name_col: '公司名稱'       # �?與檔內欄位一�?
+
+date_window_days: 45           # 抓最�?14 �?
+per_stock_max_items: 5          # 每檔最多保�?5 �?
+per_stock_max_summarize: 5      # 每檔最�?Gemini 摘要 5 則（�?API quota�?
+lang: "zh"                      # 摘要語言
+use_ocr: false                  # PDF 若是掃描檔才啟用 OCR
+verify_ssl: false               # 連線驗證
+timeout_sec: 15
+outputs:
+  html: "法說重點_{date}.html"
+
+summarizer:
+  max_bullets: 7
+  sections: ["本季重點","展望/指引","風險/不確定�?,"Q&A"]
+  industry_trend: true          # 是否在報告頂端加入跨股產業趨勢分�?
+  enable_peer_research: true      # 啟用專家級競品研究（MOPS 法說 PDF + 財報 + 新聞�?
+  peer_research_max_peers: 3     # 最多研究幾個競�?
+  deep_analysis: false           # 啟用 AI 產業深度研究（競爭優�?產業定位/成長動能/策略評估�?
+  deep_analysis_max_bullets: 5   # 深度研究每個區塊最多幾�?bullet
+  deep_analysis_web_search: false  # 深度研究是否搜尋網路補充資料（產品技�?優劣�?產業地位�?
+  deep_web_max_chars: 12000         # 網路搜尋補充資料最大字數上�?
+  deep_web_max_articles: 5          # 網路搜尋最多擷取幾篇完整文�?
+  # ── 深度分析專用引擎覆蓋（Pass 2 用更強的模型）───────────────────
+  # "auto" = 跟隨主引擎；"gemini" = �?Gemini（推薦，支援 Grounding�?
+  deep_analysis_engine: "gemini"
+  deep_analysis_model: "gemini-2.5-flash"
+  deep_analysis_use_grounding: true   # Gemini 時啟�?Google Search Grounding
+  deep_analysis_doc_grounded: true    # NotebookLM 模式：將法說 PDF 原始檔案直接�?Gemini 做文件化研究
+  # ── 競品研究 / 趨勢分析專用引擎覆蓋 ──────────────────────────────
+  # "auto" = 跟隨主引擎；指定 profile 名稱可自動帶入該 profile �?key/model/base_url
+  peer_research_engine: "deepseek"         # 競品研究�?DeepSeek Pro（更深入的推理）
+  peer_research_model: "deepseek-v4-pro"
+  trend_analysis_engine: "deepseek"        # 單股趨勢分析�?DeepSeek Pro
+  trend_analysis_model: "deepseek-v4-pro"
+  # ── Pass 3: 投資論點合成（Thesis Synthesis）──
+  # �?Pass 2 深度分析之後，合成最終投資觀點（Bull/Base/Bear + 倉位建議�?
+  enable_thesis_synthesis: true        # 啟用 Pass 3 投資論點合成（需 deep_analysis 啟用�?
+  # ── Deep Research 多步驟深度研究（研究規劃 �?多輪搜尋 �?綜合分析）──
+  # �?deep_analysis 更深入：LLM 先規劃研究問題，再針對性搜尋，最後綜合分�?
+  # 啟用時自動隱�?deep_analysis + deep_analysis_web_search
+  deep_research: false                  # 啟用多步驟深度研�?
+  deep_research_questions: 8            # 研究規劃產生的問題數量（6-10�?
+  deep_research_max_chars: 25000        # 研究搜尋資料最大字數上�?
+  deep_research_max_articles: 8         # 最多擷取幾篇完整文�?
+  deep_research_max_bullets: 8          # 每個研究區塊最�?bullet �?
+  # ── 可選：Gemini Vision 獨立�?API Key ───────────────────────────
+  # 若填入此欄，即使 profile=groq_fast，PDF 仍可交由 Gemini 讀圖表
+  # 申請免費 Gemini key：https://aistudio.google.com/app/apikey
+  gemini_vision_key: "YOUR_GEMINI_API_KEY"  # AIza... 格式�?Gemini API key
+  gemini_vision_model: "gemini-2.5-flash"  # PDF / Vision 專用 Gemini 模型
+
+# ── KPI 警示閾值（可依產業調整）────────────────────────────────────────
+kpi_thresholds:
+  gm_drop_danger_quarters: 3    # 毛利率連跌超過此季�?�?紅燈
+  gm_drop_warn_quarters: 2      # 毛利率連跌超過此季�?�?黃燈
+  gm_rebound_min_delta: 0       # 毛利率回升需大於�?ppt
+  revenue_qoq_ok_pct: 30        # QoQ 成長達此百分�?�?綠燈
+  revenue_qoq_warn_pct: -20     # QoQ 衰退達此百分�?�?黃燈
+  monthly_mom_ok_pct: 10        # 月營�?MoM 達此成長 �?綠燈
+  monthly_mom_warn_pct: -15     # 月營�?MoM 衰退達此 �?黃燈
+  nre_high_pct: 40              # NRE 佔比高於�?�?綠燈
+  nre_low_pct: 18               # NRE 佔比低於�?�?�?紅燈
+  nre_delta_trigger_pct: 8      # NRE 變化超過�?ppt �?提示
+  turnkey_high_pct: 75          # Turnkey 佔比高於�?�?黃燈
+
+# profiles：定義多�?AI 組合，active_profile（或 --profile）決定本次使用哪�?
+active_profile: "deepseek"
+
+profiles:
+  groq_fast:
+    engine: "groq"
+    api_key: "YOUR_GROQ_API_KEY"
+    model: "llama-3.3-70b-versatile"
+  gemini_deep:
+    engine: "gemini"
+    api_key: "YOUR_GEMINI_API_KEY"
+    model: "gemini-2.5-flash"
+    fallback_models: ["gemini-2.0-flash-lite"]
+  claude_reason:
+    engine: "claude"
+    api_key: "sk-ant-api03-REPLACE_WITH_YOUR_KEY"
+    model: "claude-sonnet-4-5"
+  deepseek:
+    engine: "deepseek"
+    api_key: "YOUR_DEEPSEEK_API_KEY"
+    model: "deepseek-v4-flash"
+    base_url: "https://api.deepseek.com/v1"
+  deepseek_pro:
+    engine: "deepseek"
+    api_key: "YOUR_DEEPSEEK_API_KEY"
+    model: "deepseek-v4-pro"
+    base_url: "https://api.deepseek.com/v1"
+
+# ── profiles 使用說明 ───────────────────────────────────────────────
+# 1. �?profiles: 底下新增新的 profile 名稱並填�?engine / api_key / model�?
+# 2. 透過 settings.yaml �?active_profile 或命令列 --profile 來切換�?
+# 3. 每�?profile 只需寫該引擎專屬欄位；共用設定寫�?summarizer: 區塊即可�?
+# 4. 範例�?
+#    profiles:
+#      my_groq:
+#        engine: "groq"
+#        api_key: "gsk_...你的key..."
+#        model: "llama-3.1-8b-instant"
+
+# ── Ollama（本機離線，無限制）──────────────────────────────────────────────────
+# 步驟 1：安�?Ollama  https://ollama.com/download  (Windows 直接下載安裝)
+# 步驟 2：下載模型（擇一，建�?qwen2.5:14b，需 ~9 GB 空間�?
+#           ollama pull qwen2.5:14b          �?繁中最�?
+#           ollama pull llama3.2             �?輕量 3B
+#           ollama pull deepseek-r1:8b       �?推理�?
+# 步驟 3：啟動服務（每次使用前執行一次，或加入開機自啟）
+#           ollama serve
+# 步驟 4：切換引擎（擇一�?
+#   A. 直接改下�?summarizer �?ollama 並取�?# �?
+#   B. 執行 run_briefings.bat 選「切�?AI 引擎」→�?. Ollama(本機)�?
+#
+ollama_config: &ollama_config
+  engine: "ollama"
+  api_key: ""                      # Ollama 不需�?API Key
+  model: "qwen2.5:14b"             # 本機已安裝的模型
+  ollama_base_url: "http://localhost:11434/v1"
+  max_bullets: 7
+  industry_trend: true
+#
+# 若要直接啟用 Ollama，將上方 summarizer: 區塊換成：
+# summarizer:
+#   engine: "ollama"
+#   api_key: ""
+#   model: "qwen2.5:14b"
+#   ollama_base_url: "http://localhost:11434/v1"
+#   max_bullets: 7
+#   industry_trend: true
+
+sources:
+  use_news_rss: true
+  use_redirect_resolve: true      # 只在特定網域才解轉址；必要時可改 false
+  financial_media_only: true      # RSS 只保留專業財經媒體來�?
+  excluded_domains:               # 一�?娛樂新聞黑名�?
+    - "msn.com"
+    - "news.yahoo.com"
+    - "pchome.com.tw"
+    - "r.search.yahoo.com"
+    - "ettoday.net"
+    - "tvbs.com.tw"
+    - "setn.com"
+    - "nextmedia.com.tw"
+    - "appledaily.com"
+    - "linetoday.line.me"
+    - "newtalk.tw"
+    - "mirrormedia.mg"
+  preferred_domains:              # 權威來源優先排序
+    - "mops.twse.com.tw"
+    - "twse.com.tw"
+    - "cnyes.com"
+    - "anue.com.tw"
+    - "money.udn.com"
+    - "moneydj.com"
+    - "ctee.com.tw"
+    - "anueinvest.com"
+    - "technews.tw"
+    - "cmoney.tw"
+    - "wealth.com.tw"
+    - "businessweekly.com.tw"
+    - "stockfeel.com.tw"
+    - "udn.com"
+    - "cna.com.tw"
+    - "cmmedia.com.tw"
+    - "chinatimes.com"
+    - "ltn.com.tw"
+  financial_media_whitelist:      # RSS 財經媒體白名單（financial_media_only: true 時生效）
+    - "cnyes.com"
+    - "anue.com.tw"
+    - "moneydj.com"
+    - "money.udn.com"
+    - "ctee.com.tw"
+    - "anueinvest.com"
+    - "technews.tw"
+    - "cmoney.tw"
+    - "wealth.com.tw"
+    - "businessweekly.com.tw"
+    - "stockfeel.com.tw"
+    - "cmmedia.com.tw"
+    - "cna.com.tw"
+    - "udn.com"
+    - "chinatimes.com"
+    - "ltn.com.tw"
+    - "twse.com.tw"
+    - "mops.twse.com.tw"
+  use_mops: true
+  use_company_ir: true
+mops_date_window_days: 540  # �?新增：回看一年內的法說簡�?
+
+# ── 台股同業族群（請依實際投組人工填寫，AI 優先對比此清單）──────────────────
+# 格式：股票代�? { sector: "子產�?, peers: ["名稱(代號)", ...] }
+# 注意：此清單由使用者自行維護，請勿依賴 AI 預設值（容易錯誤�?
+# 若此處無設定，AI 會從法說/新聞文本中自行識別同�?
+sector_peers:
+  default:
+    sector: ""
+    peers: []
+
+# ── FinMind 月營�?API（P2-1）──────────────────────────────────────────────────
+# 免費 tier 無需 token（有速率限制）；申請：https://finmind.github.io
+finmind:
+  token: ""   # 填入 token 可提升速率上限
